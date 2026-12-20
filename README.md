@@ -18,6 +18,15 @@ Run the verification with:
 
 These tests establish finite computational identities in their specified models. The physical four-dimensional SU(2) Wilson transfer, continuum reconstruction and mass gap retain separate OPEN proof requirements.
 
+## Strong-end Dobrushin certificate for 4D SU(2) (20 December 2026)
+
+The [Strong-end Dobrushin V1](strong_end_dobrushin_exact.py) certificate moves from the toy Z2 kernel to the actual continuous SU(2) Wilson action on Z^4. Integer arithmetic proves that the Dobrushin interdependence coefficient satisfies alpha <= 9*beta for 0 <= beta <= 1/3, so alpha < 1 for beta < 1/9 (twice the classical 1/18), and it certifies the character tails. Uniqueness, volume-uniform decay of correlations and the transfer gap then follow from classical theorems that are cited, not re-proved. See the [proof and scope](docs/STRONG-END-DOBRUSHIN-V1.md), the [predictions frozen before implementation](docs/STRONG-END-DOBRUSHIN-V1-PREDICTION.hbp) and the [receipt](docs/STRONG-END-DOBRUSHIN-V1-RECEIPT.hbp).
+
+    python3 -B -m unittest discover -s tests -p test_strong_end_dobrushin_exact.py -v
+    python3 -B strong_end_dobrushin_exact.py
+
+This is strong coupling only. Blocked effective actions, the weak-to-strong crossover and the continuum mass gap remain OPEN.
+
 ---
 
 #### 🚀 Key Features
