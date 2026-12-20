@@ -1,0 +1,73 @@
+name: Strong-end Dobrushin V1
+on:
+  pull_request:
+    paths:
+      - strong_end_dobrushin_exact.py
+      - frame_matrix_exact.py
+      - tests/test_strong_end_dobrushin_exact.py
+      - docs/STRONG-END-DOBRUSHIN-V1-PREDICTION.hbp
+      - docs/STRONG-END-DOBRUSHIN-V1-RECEIPT.hbp
+      - docs/STRONG-END-DOBRUSHIN-V1.md
+      - .github/workflows/strong-end-dobrushin-v1.yml
+  push:
+    paths:
+      - strong_end_dobrushin_exact.py
+      - frame_matrix_exact.py
+      - tests/test_strong_end_dobrushin_exact.py
+      - docs/STRONG-END-DOBRUSHIN-V1-PREDICTION.hbp
+      - docs/STRONG-END-DOBRUSHIN-V1-RECEIPT.hbp
+      - docs/STRONG-END-DOBRUSHIN-V1.md
+      - .github/workflows/strong-end-dobrushin-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-dobrushin:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify predictions frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=3a8c73d2dfb49e011dd925f4ffe52bf0e143b0d7
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/STRONG-END-DOBRUSHIN-V1-PREDICTION.hbp" | grep -Fq 'FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS'
+          if git cat-file -e "$PIN:strong_end_dobrushin_exact.py" 2>/dev/null; then
+            echo 'certificate already present at prediction freeze' >&2
+            exit 1
+          fi
+          if git cat-file -e "$PIN:tests/test_strong_end_dobrushin_exact.py" 2>/dev/null; then
+            echo 'tests already present at prediction freeze' >&2
+            exit 1
+          fi
+      - name: Exact lemmas, Dobrushin bound and adversarial controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p test_strong_end_dobrushin_exact.py -v
+      - name: Deterministic receipt
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-dobrushin-v1
+          python3 -B strong_end_dobrushin_exact.py > build/strong-end-dobrushin-v1/FIRST.hbp
+          python3 -B strong_end_dobrushin_exact.py > build/strong-end-dobrushin-v1/REPLAY.hbp
+          cmp build/strong-end-dobrushin-v1/FIRST.hbp build/strong-end-dobrushin-v1/REPLAY.hbp
+          cmp docs/STRONG-END-DOBRUSHIN-V1-RECEIPT.hbp build/strong-end-dobrushin-v1/FIRST.hbp
+          grep -Fq 'alpha<=9*beta|valid_beta=[0,1/3]|strict_alpha<1_for=beta<1/9' build/strong-end-dobrushin-v1/FIRST.hbp
+          grep -Fq 'd2=0|d4=1/8|d6=7/96|negative=0|odd_nonzero=0' build/strong-end-dobrushin-v1/FIRST.hbp
+          grep -Fq 'beta=1/9|check=alpha_bound<1|alpha_bound=1|verdict=MEASURED_FAIL' build/strong-end-dobrushin-v1/FIRST.hbp
+          grep -Fq 'finite_board_ranks_1_to_40=OPEN|Clay_mass_gap=OPEN|float_used=0|json=0' build/strong-end-dobrushin-v1/FIRST.hbp
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions' strong_end_dobrushin_exact.py
+          sha256sum build/strong-end-dobrushin-v1/FIRST.hbp > build/strong-end-dobrushin-v1/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-dobrushin-v1
+          path: build/strong-end-dobrushin-v1/
+          retention-days: 90
+          if-no-files-found: warn
