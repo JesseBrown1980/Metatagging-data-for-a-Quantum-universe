@@ -1,0 +1,12 @@
+PREDICTION|id=STRONG-END-DECIMATION-V1|phase=FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS|date=2026-12-20|json=0
+PREDICTION|perfect_plaquette_cover=period_2|S_links_per_site=1|density=1/4|direction_counts_per_cell=4,4,4,4|json=0
+PREDICTION|cover_table=0000:3,0001:3,0010:0,0011:1,0100:2,0101:0,0110:2,0111:1,1000:1,1001:2,1010:0,1011:2,1100:1,1101:0,1110:3,1111:3|json=0
+PREDICTION|cell_plaquettes=96|each_exactly_one_S_link=PASS|torus_4^4_plaquettes=1536|each_exactly_one_S_link=PASS|json=0
+PREDICTION|R_links_per_cell=48|S_links_per_R_link=6_distinct|same_staple_neighbours_per_S=2|other_staple_neighbours_per_S=15|json=0
+PREDICTION|single_link_integral=2*I1(beta|x|)/(beta|x|)|uniform_S3_moments=E[u1^(2k)]=Catalan(k)/4^k|json=0
+PREDICTION|lemma_H1=4*I2<=z*I1_termwise|equality_orders=0|lemma_H2=96*I2>=(24-z^2)*z*I1_termwise|equality_orders=0,1|json=0
+PREDICTION|decimated_alpha<=((75/4)beta^2+(693/8)beta^4)*exp(9*beta^2)|json=0
+PREDICTION|beta=9/50_bound~0.9349_verdict=MEASURED_PASS|beta=23/125_bound~0.9956_verdict=MEASURED_PASS|beta=37/200_bound~1.011_verdict=MEASURED_FAIL|json=0
+PREDICTION|activity_u(9/50)=[0.044939,0.044940]|activity_u(23/125)=[0.045935,0.045936]|json=0
+PREDICTION|decay_per_lattice_unit>=-log(alpha)/2|interaction_range_midpoints<=2|json=0
+SCOPE|Wilson_action_only|one_exact_decimation_step|blocked_spatial_actions=NOT_TESTED|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0
