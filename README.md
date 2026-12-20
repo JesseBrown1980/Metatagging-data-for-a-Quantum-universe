@@ -4,6 +4,33 @@
 
 This repository explores metadata-driven frameworks for conceptualizing and interacting with quantum phenomena. Drawing inspiration from both classical 3D vector space tagging and advanced quantum theories, this project aims to bridge the gap between physics, computation, and metadata engineering.
 
+## Current status (20 December 2026)
+
+Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means checked by the named integer-only script and by CI; **NAMED** means a classical theorem cited, not re-proved; **OPEN** means not established.
+
+| Module | What it establishes | Status |
+|---|---|---|
+| [`frame_matrix_exact.py`](frame_matrix_exact.py) | Stable particle IDs, canonical pixel records, SHA-256 frame commitments, deterministic frames and their exact inverse | MEASURED |
+| [`frame_operator_gauge_exact.py`](frame_operator_gauge_exact.py) | The 729-state frame step is a permutation, det(zI - T) = (z-1)^27 (z^3-1)^234, so it is **not** a positive transfer operator; exact Z2 gauge projector and Wilson moments for a chosen toy kernel | MEASURED |
+| [`strong_end_dobrushin_exact.py`](strong_end_dobrushin_exact.py) | 4D SU(2) Wilson lattice gauge theory: Dobrushin coefficient alpha <= 9*beta for 0 <= beta <= 1/3, so mixing for beta < 1/9 (classical bound: 1/18); certified character tails | MEASURED |
+| Consequences of alpha < 1 | Unique infinite-volume Gibbs measure, volume-uniform decay of correlations, transfer gap >= -log(9*beta) per lattice unit | NAMED (Dobrushin, Foellmer, reflection positivity) |
+| Blocked effective actions, the strong-to-weak crossover, the continuum 4D mass gap | | OPEN |
+
+**Verify everything** (Python 3 standard library only, no dependencies, `float_used=0`):
+
+    python3 -B -m unittest discover -s tests -v
+    python3 -B frame_operator_gauge_exact.py
+    python3 -B strong_end_dobrushin_exact.py
+
+### The finite-universe board
+
+A frame-by-frame universe carries a mass gap only through a **positive** transfer operator built from a lattice action: the reversible software frame step has every eigenvalue on the unit circle, so nothing in it decays. The research plan therefore works backwards from the strong-coupling end, where clustering can be certified in integers, toward finer frames:
+
+1. **Done:** exact strong-end certificate for the Wilson action (beta < 1/9).
+2. **Next (S1):** sharpen the constant with the exact first absolute moment on S^3 (expected threshold about pi/24 = 0.131).
+3. **Next (S2):** integrate one link exactly through SU(2) characters and show that a stronger Wilson action lands in the certified mixing region after that step.
+4. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria on plaquette and cube boxes.
+
 ## Exact finite frame and gauge reference (21 November 2026)
 
 The [Frame Matrix V1](frame_matrix_exact.py) engine assigns stable particle IDs, canonical pixel records and SHA-256 frame commitments. Its [specification](docs/FRAME-MATRIX-EXACT-V1.md) and tests verify deterministic finite transitions and their exact inverse.
@@ -125,7 +152,12 @@ For more information, refer to the detailed documentation in [3D Vector Space Ex
   git clone https://github.com/JesseBrown1980/Metatagging-data-for-a-Quantum-universe.git
   ```
 
-- **Install Dependencies**
+- **Verify the exact modules** (standard library only; nothing to install)
+  ```bash
+  python3 -B -m unittest discover -s tests -v
+  ```
+
+- **Install Dependencies** (only for the original 2024 examples below, which use NumPy floating point and sit outside the exact, verified path)
   ```bash
   pip install -r requirements.txt
   ```
