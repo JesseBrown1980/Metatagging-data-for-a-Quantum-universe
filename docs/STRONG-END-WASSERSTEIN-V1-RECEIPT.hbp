@@ -1,0 +1,13 @@
+STRONG_END_WASSERSTEIN|criterion=Dobrushin_Kantorovich_geodesic|neighbours=18|float_used=0|json=0
+FLOW|parallel=exact_zonal_D_scaled_polynomials|transverse=A(u1)grad_u2_exact|cross_term=0_by_parity|K<=sqrt(max(P,T))|json=0
+LEMMA_T|T(z)<=1/12|z_range=[0,29/25]|orders_checked=40|q2=23/3456|q4=161/460800|negative_coefficients=0|tail_below_margin=YES|margin_q2_z0^2=0.008955|json=0
+LEMMA_P|P(z)<=1/12|z_range=[0,29/25]|orders_checked=40|Ct_degree_top=40|solvability=EXACT_ALL_ORDERS|q2=19/1152|negative_coefficients=0|cauchy_radius=12|tail_below_margin=YES|margin_q2_z0^2=0.022193|json=0
+KAPPA|kappa<=1|(pi/4)^2<(8/9)^3|lhs<=0.616850|rhs=0.702331|json=0
+DOBRUSHIN_W|K<=1/(2sqrt3)|alpha_W<=3sqrt3*beta|strict_alpha<1_iff=27beta^2<1|threshold=1/(3sqrt3)~0.19245|json=0
+BETA|beta=19/100|alpha_W<=0.9873|verdict=MEASURED_PASS|json=0
+BETA|beta=24/125|alpha_W<=0.9977|verdict=MEASURED_PASS|json=0
+BETA|beta=77/400|alpha_W<=1.0003|verdict=MEASURED_FAIL|json=0
+BETA|beta=193/1000|alpha_W<=1.0029|verdict=MEASURED_FAIL|json=0
+BETA|beta=97/500|verdict=OUTSIDE_LEMMA_RANGE|json=0
+COMPARE|rank0_TV=1/9|rank1_TV=23/125|rank0_Wasserstein=1/(3sqrt3)|json=0
+SCOPE|Wilson_action_only|rank_0|consequences=NAMED_Dobrushin_1970_Kantorovich_form|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0
