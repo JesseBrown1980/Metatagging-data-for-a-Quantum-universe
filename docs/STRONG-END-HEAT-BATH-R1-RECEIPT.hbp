@@ -1,0 +1,9 @@
+STRONG_END_HEAT_BATH_R1|construction=exact_quarter_decimation_then_retained_heat_bath_gradient_energy|float_used=0|json=0
+SYMBOLIC|Riccati_2sa'=1-4a-sa^2|two_derivatives=EXACT|integrating_factor=EXACT|identities=5|Z2_ode_orders=60|json=0
+CURVATURE|2a+sa'>=65/168>0|forcing<=1/96|0<=a''<=1/768|json=0
+MOMENTS|cosh(3/4)<=1.295082<4/3|E_y1^4=1/8|E_y1^2y2^2=1/24|tilted_L2<=5/12_general|<=1/4_perpendicular|json=0
+CONSTANTS|d=6/7|F_in_(0.226785,0.261394)|F'>=-1/112|N'>=51/280|J'>=183/1120>0|J(5)<=25/4-38425/10752*t|7/2<38425/10752|json=0
+VERDICT|beta=31/100|A^2<=0.997481|A<998740/1000000|verdict=MEASURED_PASS|json=0
+VERDICT|beta=79/250|A^2>=1.074177|verdict=MEASURED_FAIL|json=0
+GAPS|retained_gamma>63/50000|rho*=1001/1000_gamma>1/4000|e^(12beta)<=41.3218<42|full_inverse_gap<=600001|full_gap>1/600001|json=0
+SCOPE|stochastic_heat_bath_gap_not_transfer_gap|eq6_and_lift=WRITTEN_PROOF_NOT_FORMALIZED|ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0

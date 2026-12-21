@@ -1,0 +1,80 @@
+name: Strong-end heat-bath R1 (retained heat-bath gradient energy)
+on:
+  pull_request:
+    paths:
+      - strong_end_heat_bath_r1_exact.py
+      - strong_end_wasserstein_r1_exact.py
+      - strong_end_decimation_exact.py
+      - strong_end_dobrushin_exact.py
+      - tests/test_strong_end_heat_bath_r1_exact.py
+      - docs/STRONG-END-HEAT-BATH-R1-PREDICTION.hbp
+      - docs/STRONG-END-HEAT-BATH-R1-RECEIPT.hbp
+      - docs/STRONG-END-HEAT-BATH-R1.md
+      - .github/workflows/strong-end-heat-bath-r1.yml
+  push:
+    paths:
+      - strong_end_heat_bath_r1_exact.py
+      - strong_end_wasserstein_r1_exact.py
+      - strong_end_decimation_exact.py
+      - strong_end_dobrushin_exact.py
+      - tests/test_strong_end_heat_bath_r1_exact.py
+      - docs/STRONG-END-HEAT-BATH-R1-PREDICTION.hbp
+      - docs/STRONG-END-HEAT-BATH-R1-RECEIPT.hbp
+      - docs/STRONG-END-HEAT-BATH-R1.md
+      - .github/workflows/strong-end-heat-bath-r1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-heat-bath-r1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify predictions frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=6810271f465c53e7b760b998cdbeef03e38a6525
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/STRONG-END-HEAT-BATH-R1-PREDICTION.hbp" | grep -Fq 'FROZEN_BEFORE_THIS_REPOSITORY_IMPLEMENTATION_AND_TESTS'
+          if git cat-file -e "$PIN:strong_end_heat_bath_r1_exact.py" 2>/dev/null; then
+            echo 'heat-bath certificate already present at prediction freeze' >&2
+            exit 1
+          fi
+          if git cat-file -e "$PIN:tests/test_strong_end_heat_bath_r1_exact.py" 2>/dev/null; then
+            echo 'heat-bath tests already present at prediction freeze' >&2
+            exit 1
+          fi
+      - name: Lemmas T and P, flows, kappa, verdicts and adversarial controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p 'test_strong_end_*.py' -v
+      - name: Deterministic receipt
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-heat-bath-r1
+          python3 -B strong_end_heat_bath_r1_exact.py > build/strong-end-heat-bath-r1/FIRST.hbp
+          python3 -B strong_end_heat_bath_r1_exact.py > build/strong-end-heat-bath-r1/REPLAY.hbp
+          cmp build/strong-end-heat-bath-r1/FIRST.hbp build/strong-end-heat-bath-r1/REPLAY.hbp
+          cmp docs/STRONG-END-HEAT-BATH-R1-RECEIPT.hbp build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq '<=1/768|json=0' build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq 'J(5)<=25/4-38425/10752*t' build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq 'VERDICT|beta=31/100|A^2<=0.997481|A<998740/1000000|verdict=MEASURED_PASS' build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq 'VERDICT|beta=79/250|A^2>=1.074177|verdict=MEASURED_FAIL' build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq 'retained_gamma>63/50000|rho*=1001/1000_gamma>1/4000' build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq 'full_gap>1/600001' build/strong-end-heat-bath-r1/FIRST.hbp
+          grep -Fq 'stochastic_heat_bath_gap_not_transfer_gap' build/strong-end-heat-bath-r1/FIRST.hbp
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions' strong_end_heat_bath_r1_exact.py
+          sha256sum build/strong-end-heat-bath-r1/FIRST.hbp > build/strong-end-heat-bath-r1/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-heat-bath-r1-r1
+          path: build/strong-end-heat-bath-r1/
+          retention-days: 90
+          if-no-files-found: warn
