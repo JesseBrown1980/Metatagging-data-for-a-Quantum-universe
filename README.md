@@ -16,6 +16,7 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
 | [`strong_end_decimation_exact.py`](strong_end_decimation_exact.py) | Rank 1: a 2-periodic quarter of the links meets every plaquette exactly once and is integrated out exactly (2 I1(beta r)/(beta r)); the remaining links then satisfy alpha_R <= ((75/4)beta^2 + (693/8)beta^4) exp(9 beta^2), so mixing for beta <= 23/125 = 0.184 | MEASURED |
 | [`strong_end_wasserstein_exact.py`](strong_end_wasserstein_exact.py) | Rank 0 in Kantorovich (Wasserstein) form with the geodesic metric: explicit flows bound the single-link influence by beta/(2*sqrt(3)) per unit distance, so alpha_W <= 3*sqrt(3)*beta and mixing for beta < 1/(3*sqrt(3)) ≈ 0.19245, above rank 1 without any decimation ([V1](docs/STRONG-END-WASSERSTEIN-V1.md)) | MEASURED |
 | [`strong_end_wasserstein_r1_exact.py`](strong_end_wasserstein_r1_exact.py) | Rank 1 in Kantorovich form: after the exact quarter decimation, alpha_R <= sqrt(3) t (25/4 - 5t/8) exp(25t^2/16), t = beta^2, so mixing for beta <= 3033/10000 ([R1](docs/STRONG-END-WASSERSTEIN-R1.md)); the Poincare inequality at every tilt and the covariance steps are a written proof with their identities checked exactly | MEASURED (arithmetic, series, geometry); written proof for the analysis |
+| [`strong_end_heat_bath_r1_exact.py`](strong_end_heat_bath_r1_exact.py) | Retained heat bath after the decimation: integrated gradient energy with paired (Young) estimates, A(beta) = sqrt(3) t (25/4 - 7t/2) exp(25t^2/16) < 1 at beta = 31/100; stochastic gaps > 63/50000 (retained) and > 1/600001 (all links) ([HB-R1](docs/STRONG-END-HEAT-BATH-R1.md)). Dynamics gaps, not the transfer gap | MEASURED (constants, identities, verdicts); written proof for eq. (6) and the lift |
 | Consequences of alpha < 1 | Unique infinite-volume Gibbs measure, volume-uniform decay of correlations, transfer gap >= -log(9*beta) per lattice unit (rank 0) or -log(alpha_R)/2 (rank 1) | NAMED (Dobrushin, Foellmer, reflection positivity) |
 | Blocked effective actions, the strong-to-weak crossover, the continuum 4D mass gap | | OPEN |
 
@@ -27,6 +28,7 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
     python3 -B strong_end_decimation_exact.py
     python3 -B strong_end_wasserstein_exact.py
     python3 -B strong_end_wasserstein_r1_exact.py
+    python3 -B strong_end_heat_bath_r1_exact.py
 
 ### The finite-universe board
 
