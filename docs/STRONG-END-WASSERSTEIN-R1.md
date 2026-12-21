@@ -18,11 +18,11 @@ For the 4D SU(2) Wilson action with 0 ≤ β ≤ 1/3, after integrating out the 
 
 M increases on [0, 1/3], so **α_R < 1 for β ≤ 3033/10000 = 0.3033**. At that edge the fundamental activity is u = 0.0755.
 
-| β | Bound on M² | Verdict |
+| β | Bound on M² (upper bounds rounded up) | Verdict |
 |---|---|---|
 | 23/125 | ≤ 0.1339 | MEASURED_PASS |
 | 3/10 | ≤ 0.9563 (M < 0.97789) | MEASURED_PASS |
-| 3033/10000 | ≤ 0.999781 | MEASURED_PASS |
+| 3033/10000 | ≤ 0.999782 | MEASURED_PASS |
 | 3034/10000 | ≥ 1.000772 | MEASURED_FAIL. Only the majorant fails; nothing is claimed about mixing there. |
 
 **The strong end so far.**

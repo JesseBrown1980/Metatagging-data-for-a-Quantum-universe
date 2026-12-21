@@ -225,8 +225,11 @@ def decimal(a, digits=4):
 
 
 def sqrt_decimal(a, digits=4):
-    """floor(sqrt(a) * 10^digits) as a decimal string, a >= 0 rational."""
-    r = isqrt(a[0] * 10 ** (2 * digits) // a[1])
+    """ceil(sqrt(a) * 10^digits) as a decimal string, a >= 0 rational: an upper bound, never rounded down."""
+    n = -((-a[0] * 10 ** (2 * digits)) // a[1])          # ceil(a * 10^(2 digits))
+    r = isqrt(n)
+    if r * r < n:
+        r += 1
     s = 10 ** digits
     return str(r // s) + "." + str(r % s).zfill(digits)
 

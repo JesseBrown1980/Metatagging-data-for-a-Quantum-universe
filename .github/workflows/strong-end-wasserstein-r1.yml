@@ -63,7 +63,7 @@ jobs:
           grep -Fq 'GEOMETRY|torus_4^4_plaquettes=1536|exactly_one_removed=1536|retained_per_cell=48|removed_per_retained=6|same_staple=2|other_staples=15' build/strong-end-wasserstein-r1/FIRST.hbp
           grep -Fq 'a>=3/14|a3>=2/13' build/strong-end-wasserstein-r1/FIRST.hbp && grep -Fq '131/20384>1/160' build/strong-end-wasserstein-r1/FIRST.hbp
           grep -Fq 'row_loss=373/576' build/strong-end-wasserstein-r1/FIRST.hbp
-          grep -Fq 'BETA|beta=3033/10000|M^2_<=0.999781|verdict=MEASURED_PASS' build/strong-end-wasserstein-r1/FIRST.hbp
+          grep -Fq 'BETA|beta=3033/10000|M^2_<=0.999782|verdict=MEASURED_PASS' build/strong-end-wasserstein-r1/FIRST.hbp
           grep -Fq 'BETA|beta=3034/10000|M^2_>=1.000772|verdict=MEASURED_FAIL' build/strong-end-wasserstein-r1/FIRST.hbp
           grep -Fq 'heat_bath_extension_beta_31/100=NOT_IN_THIS_CERTIFICATE|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN' build/strong-end-wasserstein-r1/FIRST.hbp
           ! grep -nE 'float\(|import numpy|import fractions|from fractions' strong_end_wasserstein_r1_exact.py

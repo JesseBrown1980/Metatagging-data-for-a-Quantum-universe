@@ -61,8 +61,8 @@ jobs:
           grep -Fq 'LEMMA_T|T(z)<=1/12|z_range=[0,29/25]|orders_checked=40|q2=23/3456' build/strong-end-wasserstein-v1/FIRST.hbp
           grep -Fq 'LEMMA_P|P(z)<=1/12|z_range=[0,29/25]|orders_checked=40|Ct_degree_top=40|solvability=EXACT_ALL_ORDERS|q2=19/1152|negative_coefficients=0' build/strong-end-wasserstein-v1/FIRST.hbp
           grep -Fq 'alpha_W<=3sqrt3*beta|strict_alpha<1_iff=27beta^2<1' build/strong-end-wasserstein-v1/FIRST.hbp
-          grep -Fq 'BETA|beta=24/125|alpha_W<=0.9976|verdict=MEASURED_PASS' build/strong-end-wasserstein-v1/FIRST.hbp
-          grep -Fq 'BETA|beta=77/400|alpha_W<=1.0002|verdict=MEASURED_FAIL' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'BETA|beta=24/125|alpha_W<=0.9977|verdict=MEASURED_PASS' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'BETA|beta=77/400|alpha_W<=1.0003|verdict=MEASURED_FAIL' build/strong-end-wasserstein-v1/FIRST.hbp
           grep -Fq 'finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0' build/strong-end-wasserstein-v1/FIRST.hbp
           ! grep -nE 'float\(|import numpy|import fractions|from fractions' strong_end_wasserstein_exact.py
           sha256sum build/strong-end-wasserstein-v1/FIRST.hbp > build/strong-end-wasserstein-v1/SHA256SUMS

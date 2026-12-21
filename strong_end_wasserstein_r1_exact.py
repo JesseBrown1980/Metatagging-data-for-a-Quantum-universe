@@ -240,9 +240,10 @@ def verdict(beta):
     return ("MEASURED_FAIL" if rcmp(low, ONE) > 0 else "UNDECIDED"), low
 
 
-def decimal(a, digits=6):
+def decimal(a, digits=6, up=False):
+    """a to `digits` places, rounded down (default, for lower bounds) or up (up=True, for upper bounds)."""
     sc = 10 ** digits
-    n = a[0] * sc // a[1]
+    n = -((-a[0] * sc) // a[1]) if up else a[0] * sc // a[1]
     return str(n // sc) + "." + str(n % sc).zfill(digits)
 
 
@@ -262,14 +263,15 @@ def exact_receipt():
         "SERIES|4m*Z_m'=Z_(m+1)|three_term_recurrence|Z2=Haar_normaliser|orders=%d|m=2..5|json=0" % order,
         "BOUNDS|phi''>=%s|a>=%s|a3>=%s|-a'>=%s>1/160|-a'<=%s|deficit=(4/5)s/96|secant=1/120+-1/480|json=0"
         % (rstr(b["phi2_min"]), rstr(b["a_min"]), rstr(b["a3_min"]), rstr(b["slope_min"]), rstr(b["slope_max"])),
-        "SPOT|" + "|".join("a(%d)_in=[%s,%s]" % (n, decimal(lo), decimal(hi)) for n, lo, hi in spots) + "|json=0",
+        "SPOT|" + "|".join("a(%d)_in=[%s,%s]" % (n, decimal(lo), decimal(hi, up=True)) for n, lo, hi in spots) + "|json=0",
         "CONSTANTS|h<=15t/2|u=25t^2/16|L=13/24|near_2sd<=5/4%s*t|far_vertex=%s<5/2|far_2sd<=1/4+5t/192|row_loss=%s|json=0"
         % (rstr(k["near_t"]), rstr(k["far_vertex"]), rstr(k["loss"])),
         "ROW|alpha_R<=sqrt3*t*e^u*(25/4-373t/576)<=M(beta)=sqrt3*t*(25/4-5t/8)*e^u|M_increasing_on_[0,1/3]|json=0",
     ]
     for p, r in ((23, 125), (3, 10), (3033, 10000), (3034, 10000)):
         v, m2 = verdict(rat(p, r))
-        rows.append("BETA|beta=%d/%d|M^2_%s%s|verdict=%s|json=0" % (p, r, "<=" if v == "MEASURED_PASS" else ">=", decimal(m2), v))
+        passed = v == "MEASURED_PASS"
+        rows.append("BETA|beta=%d/%d|M^2_%s%s|verdict=%s|json=0" % (p, r, "<=" if passed else ">=", decimal(m2, up=passed), v))
     rows.append("COMPARE|rank1_TV=23/125|rank0_Wasserstein=1/(3sqrt3)|rank1_Wasserstein=3033/10000|json=0")
     rows.append("SCOPE|Wilson_action|one_exact_decimation|consequences=NAMED_Dobrushin_1970_Wu_2006|heat_bath_extension_beta_31/100=NOT_IN_THIS_CERTIFICATE"
                 "|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0")
