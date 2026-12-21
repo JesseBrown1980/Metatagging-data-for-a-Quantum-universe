@@ -1,0 +1,14 @@
+STRONG_END_WASSERSTEIN_R1|construction=exact_quarter_decimation_then_Kantorovich_Dobrushin|float_used=0|json=0
+GEOMETRY|torus_4^4_plaquettes=1536|exactly_one_removed=1536|retained_per_cell=48|removed_per_retained=6|same_staple=2|other_staples=15|json=0
+POINCARE|Var_nu<=(1/3)E|grad|^2_every_tilt|polynomial_identities=8_EXACT|squares_b=1,2|functional_analysis=WRITTEN_PROOF_NOT_FORMALIZED|json=0
+SERIES|4m*Z_m'=Z_(m+1)|three_term_recurrence|Z2=Haar_normaliser|orders=60|m=2..5|json=0
+BOUNDS|phi''>=-1/192|a>=3/14|a3>=2/13|-a'>=131/20384>1/160|-a'<=1/96|deficit=(4/5)s/96|secant=1/120+-1/480|json=0
+SPOT|a(0)_in=[0.250000,0.250000]|a(1)_in=[0.240193,0.240193]|a(2)_in=[0.231465,0.231465]|a(3)_in=[0.223635,0.223635]|a(4)_in=[0.216563,0.216563]|json=0
+CONSTANTS|h<=15t/2|u=25t^2/16|L=13/24|near_2sd<=5/4-299/576*t|far_vertex=3169/1320<5/2|far_2sd<=1/4+5t/192|row_loss=373/576|json=0
+ROW|alpha_R<=sqrt3*t*e^u*(25/4-373t/576)<=M(beta)=sqrt3*t*(25/4-5t/8)*e^u|M_increasing_on_[0,1/3]|json=0
+BETA|beta=23/125|M^2_<=0.133894|verdict=MEASURED_PASS|json=0
+BETA|beta=3/10|M^2_<=0.956261|verdict=MEASURED_PASS|json=0
+BETA|beta=3033/10000|M^2_<=0.999781|verdict=MEASURED_PASS|json=0
+BETA|beta=3034/10000|M^2_>=1.000772|verdict=MEASURED_FAIL|json=0
+COMPARE|rank1_TV=23/125|rank0_Wasserstein=1/(3sqrt3)|rank1_Wasserstein=3033/10000|json=0
+SCOPE|Wilson_action|one_exact_decimation|consequences=NAMED_Dobrushin_1970_Wu_2006|heat_bath_extension_beta_31/100=NOT_IN_THIS_CERTIFICATE|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0
