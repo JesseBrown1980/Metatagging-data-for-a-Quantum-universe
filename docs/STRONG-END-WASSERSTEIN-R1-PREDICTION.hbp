@@ -1,0 +1,12 @@
+PREDICTION|id=STRONG-END-WASSERSTEIN-R1|phase=FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS|date=2026-12-21|json=0
+PREDICTION|origin=outside_review_forwarded_by_user_2026-12-21_YM4-Wasserstein-review.pdf|status_of_derivation=AI_draft_needs_independent_review|json=0
+PREDICTION|construction=exact_quarter_decimation(STRONG-END-DECIMATION-V1)_then_Kantorovich_Dobrushin_with_geodesic_metric_on_retained_links|json=0
+PREDICTION|single_link_inputs=Var_nu_h(f)<=(1/3)E|grad_f|^2_for_every_tilt|Cov_nu_h(X)<=I/4|phi=log_Z2|phi''_in_[-1/192,0]|json=0
+PREDICTION|series_facts_on_0<=s<=4=a>=3/14|-a'_in_[1/160,1/96]|a3>=2/13|a_m=1/(2m+s*a_(m+1))|json=0
+PREDICTION|reference_tilt=|h|<=15t/2|log_weight_remainder_in_[-u,0]|u=25t^2/16|t=beta^2|beta<=1/3|json=0
+PREDICTION|near_occurrence(2_per_factor)=2sd<=5/4-299t/576|far_occurrence(15_per_factor)=2sd<=1/4+5t/192|L=13/24|json=0
+PREDICTION|row_sum<=sqrt3*t*e^u*(25/4-373t/576)<=M(beta)=sqrt3*t*(25/4-5t/8)*exp(25t^2/16)|json=0
+PREDICTION|beta=3/10_M<0.977887_verdict=MEASURED_PASS|beta=3033/10000_M^2<996881833425998882093462736794892/997099591014484461459830701656025_verdict=MEASURED_PASS|beta=3034/10000_majorant>1_verdict=MEASURED_FAIL|json=0
+PREDICTION|threshold_majorant~0.3033|rank1_TV=23/125|rank0_Wasserstein=1/(3sqrt3)|json=0
+SCOPE|Wilson_action|one_exact_decimation|consequences=NAMED_Dobrushin_Kantorovich(Wu_2006_eq_2.3)|ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0
+SCOUTING|floating_point_untrusted_outside_this_repository|spectral_gap_tilted_S3>=3_for_r_in_[0,8]_all_sectors_l=0..3|min_a_on_[0,4]=0.21656|-a'_range=[0.00675,0.01038]|monte_carlo_beta=0.3_max_sd_over_bound_near=0.955_far=0.981|json=0
