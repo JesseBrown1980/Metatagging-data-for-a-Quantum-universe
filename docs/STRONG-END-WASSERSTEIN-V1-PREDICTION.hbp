@@ -1,0 +1,14 @@
+PREDICTION|id=STRONG-END-WASSERSTEIN-V1|phase=FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS|date=2026-12-21|json=0
+PREDICTION|criterion=Dobrushin_uniqueness_in_Kantorovich_form|metric_per_link=geodesic_on_S3|staple_change_norm=chordal<=geodesic|neighbours_per_link=18|json=0
+PREDICTION|single_link_law=exp(z<u,e1>)_on_S3|tilt_z=beta*|staple_sum|in[0,6beta]|influence_per_unit_distance<=beta*K|alpha<=18*beta*K|json=0
+PREDICTION|K=sup_over_tilts_directions_and_geodesic_1_Lipschitz_f_of_Cov(f,<u,e>)|flow_bound=Cov(f,g)=E<grad_f,V>_for_any_V_with_-div_p_V=g-Eg|json=0
+PREDICTION|parallel_flow=exact_zonal_solution|transverse_flow=A(u1)*grad_u2_with_A(s)=int_0^1_r^2_exp(-z_s_(1-r))_dr_exact|mixed_directions=cross_term_zero_by_u2_parity|json=0
+PREDICTION|lemma_P=E|V_par|^2<=1/12_on_0<=z<=2/sqrt3|lemma_T=E|V_tr|^2<=1/12_on_0<=z<=2/sqrt3|equality_at=z=0_only|json=0
+PREDICTION|second_order=P~1/12-0.0164z^2|T~1/12-0.0066z^2|both_strictly_decreasing_on_[0,2]|json=0
+PREDICTION|K<=1/(2*sqrt3)|alpha<=3*sqrt3*beta|mixing_iff_27*beta^2<1|threshold=1/(3*sqrt3)~0.19245|json=0
+PREDICTION|beta=19/100_alpha~0.9873_verdict=MEASURED_PASS|beta=24/125_alpha~0.9977_verdict=MEASURED_PASS|beta=193/1000_alpha~1.0029_verdict=MEASURED_FAIL|json=0
+PREDICTION|parallel_exact_sup=Cov_z(theta,-cos_theta)|value_at_z0=8/(9pi)~0.282942|sharp_rank0_threshold_if_mixed_directions_also_sharp=pi/16~0.19635=CONJECTURE|json=0
+PREDICTION|rank0_Wasserstein_beats=rank1_TV_23/125=0.184|activity_u(19/100)~0.0474|json=0
+PREDICTION|rank1_Wasserstein=CONJECTURE_threshold_above_0.22|json=0
+SCOPE|Wilson_action_only|rank_0|consequences_via_named_classical_theorems=Dobrushin_1970_Kantorovich_form|blocked_actions=NOT_TESTED|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0
+SCOUTING|floating_point_untrusted_outside_this_repository|K_L2(z)=0.28868,0.28822,0.28685,0.28460,0.28154,0.27772_at_z=0,0.2,0.4,0.6,0.8,1.0|K_par_exact(z)=0.282942,0.280041,0.271648,0.258627_at_z=0,0.3,0.6,0.9|json=0
