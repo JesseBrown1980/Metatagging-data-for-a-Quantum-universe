@@ -14,6 +14,7 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
 | [`frame_operator_gauge_exact.py`](frame_operator_gauge_exact.py) | The 729-state frame step is a permutation, det(zI - T) = (z-1)^27 (z^3-1)^234, so it is **not** a positive transfer operator; exact Z2 gauge projector and Wilson moments for a chosen toy kernel | MEASURED |
 | [`strong_end_dobrushin_exact.py`](strong_end_dobrushin_exact.py) | 4D SU(2) Wilson lattice gauge theory: Dobrushin coefficient alpha <= 9*beta for 0 <= beta <= 1/3, so mixing for beta < 1/9 (classical bound: 1/18); certified character tails | MEASURED |
 | [`strong_end_decimation_exact.py`](strong_end_decimation_exact.py) | Rank 1: a 2-periodic quarter of the links meets every plaquette exactly once and is integrated out exactly (2 I1(beta r)/(beta r)); the remaining links then satisfy alpha_R <= ((75/4)beta^2 + (693/8)beta^4) exp(9 beta^2), so mixing for beta <= 23/125 = 0.184 | MEASURED |
+| [`strong_end_wasserstein_exact.py`](strong_end_wasserstein_exact.py) | Rank 0 in Kantorovich (Wasserstein) form with the geodesic metric: explicit flows bound the single-link influence by beta/(2*sqrt(3)) per unit distance, so alpha_W <= 3*sqrt(3)*beta and mixing for beta < 1/(3*sqrt(3)) = 0.19245, above rank 1 without any decimation ([V1](docs/STRONG-END-WASSERSTEIN-V1.md)) | MEASURED |
 | Consequences of alpha < 1 | Unique infinite-volume Gibbs measure, volume-uniform decay of correlations, transfer gap >= -log(9*beta) per lattice unit (rank 0) or -log(alpha_R)/2 (rank 1) | NAMED (Dobrushin, Foellmer, reflection positivity) |
 | Blocked effective actions, the strong-to-weak crossover, the continuum 4D mass gap | | OPEN |
 
@@ -23,6 +24,7 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
     python3 -B frame_operator_gauge_exact.py
     python3 -B strong_end_dobrushin_exact.py
     python3 -B strong_end_decimation_exact.py
+    python3 -B strong_end_wasserstein_exact.py
 
 ### The finite-universe board
 
@@ -30,9 +32,10 @@ A frame-by-frame universe carries a mass gap only through a **positive** transfe
 
 1. **Done (rank 0):** exact strong-end certificate for the Wilson action (beta < 1/9; classical 1/18).
 2. **Done (rank 1):** exact quarter decimation, then Dobrushin for the remaining links (beta <= 23/125 = 0.184; activity u = 0.0459).
-3. **Next (S1):** sharper constants (exact first absolute moment on S^3, log-concavity instead of the Holley-Stroock factor).
-4. **Next (S2'):** rank 2: a second exactly integrable subset of the remaining links.
-5. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria.
+3. **Done (S1, rank 0 in Kantorovich form):** geodesic Wasserstein influence, alpha_W <= 3*sqrt(3)*beta, mixing for beta < 1/(3*sqrt(3)) = 0.19245 (activity u = 0.047).
+4. **Next (S1 at rank 1):** the same Kantorovich influence for the decimated law.
+5. **Next (S2'):** rank 2: a second exactly integrable subset of the remaining links.
+6. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria.
 
 ## Exact finite frame and gauge reference (21 November 2026)
 

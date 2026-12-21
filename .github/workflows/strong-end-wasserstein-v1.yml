@@ -1,0 +1,75 @@
+name: Strong-end Wasserstein V1 (rank 0, Kantorovich form)
+on:
+  pull_request:
+    paths:
+      - strong_end_wasserstein_exact.py
+      - strong_end_dobrushin_exact.py
+      - tests/test_strong_end_wasserstein_exact.py
+      - docs/STRONG-END-WASSERSTEIN-V1-PREDICTION.hbp
+      - docs/STRONG-END-WASSERSTEIN-V1-RECEIPT.hbp
+      - docs/STRONG-END-WASSERSTEIN-V1.md
+      - .github/workflows/strong-end-wasserstein-v1.yml
+  push:
+    paths:
+      - strong_end_wasserstein_exact.py
+      - strong_end_dobrushin_exact.py
+      - tests/test_strong_end_wasserstein_exact.py
+      - docs/STRONG-END-WASSERSTEIN-V1-PREDICTION.hbp
+      - docs/STRONG-END-WASSERSTEIN-V1-RECEIPT.hbp
+      - docs/STRONG-END-WASSERSTEIN-V1.md
+      - .github/workflows/strong-end-wasserstein-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-wasserstein:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify predictions frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=dce4c01ce5bf54b3afe91fc3c111b1e8ff6d0d53
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/STRONG-END-WASSERSTEIN-V1-PREDICTION.hbp" | grep -Fq 'FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS'
+          if git cat-file -e "$PIN:strong_end_wasserstein_exact.py" 2>/dev/null; then
+            echo 'Wasserstein certificate already present at prediction freeze' >&2
+            exit 1
+          fi
+          if git cat-file -e "$PIN:tests/test_strong_end_wasserstein_exact.py" 2>/dev/null; then
+            echo 'Wasserstein tests already present at prediction freeze' >&2
+            exit 1
+          fi
+      - name: Lemmas T and P, flows, kappa, verdicts and adversarial controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p 'test_strong_end_*.py' -v
+      - name: Deterministic receipt
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-wasserstein-v1
+          python3 -B strong_end_wasserstein_exact.py > build/strong-end-wasserstein-v1/FIRST.hbp
+          python3 -B strong_end_wasserstein_exact.py > build/strong-end-wasserstein-v1/REPLAY.hbp
+          cmp build/strong-end-wasserstein-v1/FIRST.hbp build/strong-end-wasserstein-v1/REPLAY.hbp
+          cmp docs/STRONG-END-WASSERSTEIN-V1-RECEIPT.hbp build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'LEMMA_T|T(z)<=1/12|z_range=[0,29/25]|orders_checked=40|q2=23/3456' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'LEMMA_P|P(z)<=1/12|z_range=[0,29/25]|orders_checked=40|Ct_degree_top=40|solvability=EXACT_ALL_ORDERS|q2=19/1152|negative_coefficients=0' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'alpha_W<=3sqrt3*beta|strict_alpha<1_iff=27beta^2<1' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'BETA|beta=24/125|alpha_W<=0.9976|verdict=MEASURED_PASS' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'BETA|beta=77/400|alpha_W<=1.0002|verdict=MEASURED_FAIL' build/strong-end-wasserstein-v1/FIRST.hbp
+          grep -Fq 'finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0' build/strong-end-wasserstein-v1/FIRST.hbp
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions' strong_end_wasserstein_exact.py
+          sha256sum build/strong-end-wasserstein-v1/FIRST.hbp > build/strong-end-wasserstein-v1/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-wasserstein-v1
+          path: build/strong-end-wasserstein-v1/
+          retention-days: 90
+          if-no-files-found: warn
