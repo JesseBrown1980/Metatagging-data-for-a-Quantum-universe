@@ -32,7 +32,7 @@ A frame-by-frame universe carries a mass gap only through a **positive** transfe
 
 1. **Done (rank 0):** exact strong-end certificate for the Wilson action (beta < 1/9; classical 1/18).
 2. **Done (rank 1):** exact quarter decimation, then Dobrushin for the remaining links (beta <= 23/125 = 0.184; activity u = 0.0459).
-3. **Done (S1, rank 0 in Kantorovich form):** geodesic Wasserstein influence, alpha_W <= 3*sqrt(3)*beta, mixing for beta < 1/(3*sqrt(3)) = 0.19245 (activity u = 0.047).
+3. **Done (S1, rank 0 in Kantorovich form):** geodesic Wasserstein influence, alpha_W <= 3*sqrt(3)*beta, mixing for beta < 1/(3*sqrt(3)) = 0.19245 (activity u = 0.048).
 4. **Next (S1 at rank 1):** the same Kantorovich influence for the decimated law.
 5. **Next (S2'):** rank 2: a second exactly integrable subset of the remaining links.
 6. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria.

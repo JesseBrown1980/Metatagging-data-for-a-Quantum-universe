@@ -20,7 +20,7 @@ so α_W < 1 exactly when 27β² < 1, i.e. for **β < 1/(3√3) ≈ 0.19245**.
 | classical TV, 18β | 1/18 = 0.0556 | 0.0139 |
 | rank 0, TV, 9β | 1/9 = 0.1111 | 0.0278 |
 | rank 1, TV, exact quarter decimation | 23/125 = 0.184 | 0.0459 |
-| **rank 0, Kantorovich, this file** | **1/(3√3) = 0.19245** | **about 0.047** |
+| **rank 0, Kantorovich, this file** | **1/(3√3) = 0.19245** | **about 0.048** |
 
 | β | bound on α_W | Verdict |
 |---|---|---|
