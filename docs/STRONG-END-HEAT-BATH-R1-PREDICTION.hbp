@@ -1,0 +1,10 @@
+PREDICTION|id=STRONG-END-HEAT-BATH-R1|phase=FROZEN_BEFORE_THIS_REPOSITORY_IMPLEMENTATION_AND_TESTS|date=2026-12-21|json=0
+PREDICTION|origin=outside_review_forwarded_by_user_2026-12-21_YM4-R1-proof.pdf_part_B_and_its_checker_EXTENSION_rows|developed_after=1c976b1|status=AI_draft_needs_independent_review|json=0
+PREDICTION|construction=exact_quarter_decimation_then_integrated_gradient_energy_of_retained_heat_bath|generator=sum_i(K_i-I)|key_step=Young_pairing_eq6_with_eta=F(B_i)/F(5)|json=0
+PREDICTION|domain=t=beta^2<=1/10|d=6/7_from_s0<=26/10|a''_in_[0,1/768]_on_[0,4]|cosh(3/4)<4/3|Haar_E(v.y)^2(w.y)^2=(1+2(v.w)^2)/24|tilted_L2<=5/12_general_1/4_perpendicular|json=0
+PREDICTION|N(B)=B/4+(t/96)(B^2-dB(1+B^2))|F(B)=1/4+(t/96)(-d(1+B^2)+(5/3)(B+tB^3/8))|1/5<F<3/10|F'>=-1/112|N'>=1/4-76d/960|J'>0|json=0
+PREDICTION|J(5)=2N(5)+15F(5)<=25/4-(38425/10752)t|38425/10752>7/2|A(beta)=sqrt3*t*(25/4-7t/2)*exp(25t^2/16)|json=0
+PREDICTION|beta=31/100_A^2<826795254021414976/828883792299466875_A<998740/1000000_verdict=MEASURED_PASS|beta=79/250_majorant_A>1_verdict=MEASURED_FAIL|json=0
+PREDICTION|gamma_w=1-rho*A|rho*=1_gamma>63/50000|rho*=1001/1000_gamma>1/4000|json=0
+PREDICTION|full_links_even_torus_side>=4|e^(12beta)<e^(93/25)<42|inverse_gap<=1+18*42/gamma=600001|full_rate_one_heat_bath_gap>1/600001|json=0
+SCOPE|stochastic_heat_bath_gap_not_transfer_matrix_gap|Wilson_action|one_exact_decimation|ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|json=0
