@@ -18,7 +18,7 @@ For t = β² ≤ 1/10, the weighted gradient energy of the retained rate-one hea
 
 | Quantity | Value | Status |
 |---|---|---|
-| A(31/100)² | = 826795254021414976/828883792299466875 ≤ 0.997481, so A < 0.998740 | MEASURED_PASS |
+| A(31/100)² | ≤ 826795254021414976/828883792299466875 ≤ 0.997481, so A < 0.998740 | MEASURED_PASS |
 | A(79/250)² | ≥ 1.074177 (the majorant fails; nothing is claimed) | MEASURED_FAIL |
 | retained gap γ (ρ* = 1) | > 63/50000 | MEASURED, given the written proof |
 | weighted gap (ρ* = 1001/1000) | > 1/4000 | MEASURED, given the written proof |
