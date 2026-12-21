@@ -13,7 +13,8 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
 | [`frame_matrix_exact.py`](frame_matrix_exact.py) | Stable particle IDs, canonical pixel records, SHA-256 frame commitments, deterministic frames and their exact inverse | MEASURED |
 | [`frame_operator_gauge_exact.py`](frame_operator_gauge_exact.py) | The 729-state frame step is a permutation, det(zI - T) = (z-1)^27 (z^3-1)^234, so it is **not** a positive transfer operator; exact Z2 gauge projector and Wilson moments for a chosen toy kernel | MEASURED |
 | [`strong_end_dobrushin_exact.py`](strong_end_dobrushin_exact.py) | 4D SU(2) Wilson lattice gauge theory: Dobrushin coefficient alpha <= 9*beta for 0 <= beta <= 1/3, so mixing for beta < 1/9 (classical bound: 1/18); certified character tails | MEASURED |
-| Consequences of alpha < 1 | Unique infinite-volume Gibbs measure, volume-uniform decay of correlations, transfer gap >= -log(9*beta) per lattice unit | NAMED (Dobrushin, Foellmer, reflection positivity) |
+| [`strong_end_decimation_exact.py`](strong_end_decimation_exact.py) | Rank 1: a 2-periodic quarter of the links meets every plaquette exactly once and is integrated out exactly (2 I1(beta r)/(beta r)); the remaining links then satisfy alpha_R <= ((75/4)beta^2 + (693/8)beta^4) exp(9 beta^2), so mixing for beta <= 23/125 = 0.184 | MEASURED |
+| Consequences of alpha < 1 | Unique infinite-volume Gibbs measure, volume-uniform decay of correlations, transfer gap >= -log(9*beta) per lattice unit (rank 0) or -log(alpha_R)/2 (rank 1) | NAMED (Dobrushin, Foellmer, reflection positivity) |
 | Blocked effective actions, the strong-to-weak crossover, the continuum 4D mass gap | | OPEN |
 
 **Verify everything** (Python 3 standard library only, no dependencies, `float_used=0`):
@@ -21,15 +22,17 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
     python3 -B -m unittest discover -s tests -v
     python3 -B frame_operator_gauge_exact.py
     python3 -B strong_end_dobrushin_exact.py
+    python3 -B strong_end_decimation_exact.py
 
 ### The finite-universe board
 
 A frame-by-frame universe carries a mass gap only through a **positive** transfer operator built from a lattice action: the reversible software frame step has every eigenvalue on the unit circle, so nothing in it decays. The research plan therefore works backwards from the strong-coupling end, where clustering can be certified in integers, toward finer frames:
 
-1. **Done:** exact strong-end certificate for the Wilson action (beta < 1/9).
-2. **Next (S1):** sharpen the constant with the exact first absolute moment on S^3 (expected threshold about pi/24 = 0.131).
-3. **Next (S2):** integrate one link exactly through SU(2) characters and show that a stronger Wilson action lands in the certified mixing region after that step.
-4. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria on plaquette and cube boxes.
+1. **Done (rank 0):** exact strong-end certificate for the Wilson action (beta < 1/9; classical 1/18).
+2. **Done (rank 1):** exact quarter decimation, then Dobrushin for the remaining links (beta <= 23/125 = 0.184; activity u = 0.0459).
+3. **Next (S1):** sharper constants (exact first absolute moment on S^3, log-concavity instead of the Holley-Stroock factor).
+4. **Next (S2'):** rank 2: a second exactly integrable subset of the remaining links.
+5. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria.
 
 ## Exact finite frame and gauge reference (21 November 2026)
 

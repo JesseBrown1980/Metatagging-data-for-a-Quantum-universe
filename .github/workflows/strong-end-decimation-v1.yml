@@ -1,0 +1,76 @@
+name: Strong-end decimation V1 (rank 1)
+on:
+  pull_request:
+    paths:
+      - strong_end_decimation_exact.py
+      - strong_end_dobrushin_exact.py
+      - frame_matrix_exact.py
+      - tests/test_strong_end_decimation_exact.py
+      - docs/STRONG-END-DECIMATION-V1-PREDICTION.hbp
+      - docs/STRONG-END-DECIMATION-V1-RECEIPT.hbp
+      - docs/STRONG-END-DECIMATION-V1.md
+      - .github/workflows/strong-end-decimation-v1.yml
+  push:
+    paths:
+      - strong_end_decimation_exact.py
+      - strong_end_dobrushin_exact.py
+      - frame_matrix_exact.py
+      - tests/test_strong_end_decimation_exact.py
+      - docs/STRONG-END-DECIMATION-V1-PREDICTION.hbp
+      - docs/STRONG-END-DECIMATION-V1-RECEIPT.hbp
+      - docs/STRONG-END-DECIMATION-V1.md
+      - .github/workflows/strong-end-decimation-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-decimation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify predictions frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=bef01a56c98f5324a3aed7b8ace5c0620d39c3d8
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/STRONG-END-DECIMATION-V1-PREDICTION.hbp" | grep -Fq 'FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS'
+          if git cat-file -e "$PIN:strong_end_decimation_exact.py" 2>/dev/null; then
+            echo 'rank-1 certificate already present at prediction freeze' >&2
+            exit 1
+          fi
+          if git cat-file -e "$PIN:tests/test_strong_end_decimation_exact.py" 2>/dev/null; then
+            echo 'rank-1 tests already present at prediction freeze' >&2
+            exit 1
+          fi
+      - name: Exact cover, structure, lemmas, bound and adversarial controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest discover -s tests -p 'test_strong_end_*.py' -v
+      - name: Deterministic receipt
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-decimation-v1
+          python3 -B strong_end_decimation_exact.py > build/strong-end-decimation-v1/FIRST.hbp
+          python3 -B strong_end_decimation_exact.py > build/strong-end-decimation-v1/REPLAY.hbp
+          cmp build/strong-end-decimation-v1/FIRST.hbp build/strong-end-decimation-v1/REPLAY.hbp
+          cmp docs/STRONG-END-DECIMATION-V1-RECEIPT.hbp build/strong-end-decimation-v1/FIRST.hbp
+          grep -Fq 'cell_plaquettes=96|exactly_one_S=96|torus_4^4_plaquettes=1536|exactly_one_S=1536' build/strong-end-decimation-v1/FIRST.hbp
+          grep -Fq 'alpha_R<=((75/4)b^2+(693/8)b^4)e^(9b^2)' build/strong-end-decimation-v1/FIRST.hbp
+          grep -Fq 'beta=23/125|check=alpha_R_bound<1|alpha_R_bound~0.9955|verdict=MEASURED_PASS' build/strong-end-decimation-v1/FIRST.hbp
+          grep -Fq 'beta=37/200|check=alpha_R_bound<1|alpha_R_bound~1.0112|verdict=MEASURED_FAIL' build/strong-end-decimation-v1/FIRST.hbp
+          grep -Fq 'finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|float_used=0|json=0' build/strong-end-decimation-v1/FIRST.hbp
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions' strong_end_decimation_exact.py
+          sha256sum build/strong-end-decimation-v1/FIRST.hbp > build/strong-end-decimation-v1/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-decimation-v1
+          path: build/strong-end-decimation-v1/
+          retention-days: 90
+          if-no-files-found: warn

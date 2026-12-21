@@ -1,0 +1,12 @@
+COVER|period=2|S_links_per_site=1|density=1/4|cell_plaquettes=96|exactly_one_S=96|torus_4^4_plaquettes=1536|exactly_one_S=1536|exhaustive=1|verdict=MEASURED_PASS|json=0
+STRUCTURE|R_links_per_cell=48|S_links_per_R_link=6_distinct|staple_links_per_S=18_R_links|same_staple_neighbours=2|other_staple_neighbours=15|max_neighbour_distance=2|exhaustive=1|json=0
+INTEGRAL|int_SU2_exp(beta<u,x>)=2I1(beta|x|)/(beta|x|)|moments=Catalan(k)/4^k|orders_checked=60|verdict=MEASURED_PASS|json=0
+LEMMA_H1|4I2<=zI1|orders_checked=400|closed_form=2k/(k!(k+2)!)|equality_orders=0|verdict=MEASURED_PASS|json=0
+LEMMA_H2|96I2>=(24-z^2)zI1|orders_checked=400|closed_form=8k(k+4)(k-1)/(k!(k+2)!)|equality_orders=0,1|verdict=MEASURED_PASS|json=0
+BOUND|osc_h<=(3/8)beta^4|osc_Phi<=18beta^2|tv_other<=(1/2)e^(9b^2)(b^2/4+5osc_h)|tv_same<=(1/2)e^(9b^2)((5/4)b^2+osc_h)|alpha_R<=((75/4)b^2+(693/8)b^4)e^(9b^2)|json=0
+RANK1_POINT|beta=1/9|check=alpha_R_bound<1|alpha_R_bound~0.2734|verdict=MEASURED_PASS|json=0
+RANK1_POINT|beta=9/50|check=alpha_R_bound<1|alpha_R_bound~0.9349|verdict=MEASURED_PASS|json=0
+RANK1_POINT|beta=23/125|check=alpha_R_bound<1|alpha_R_bound~0.9955|verdict=MEASURED_PASS|json=0
+RANK1_POINT|beta=37/200|check=alpha_R_bound<1|alpha_R_bound~1.0112|verdict=MEASURED_FAIL|json=0
+ACTIVITY|u(9/50)=[0.044939,0.044940]|u(23/125)=[0.045935,0.045936]|rank0_threshold=1/9|classical=1/18|json=0
+BOUNDARY|Wilson_action_only|one_exact_decimation_step|decay_per_unit>=-log(alpha_R)/2|uniqueness_and_covariance_decay=CLASSICAL_NAMED|blocked_spatial_actions=NOT_TESTED|finite_board_ranks_2_to_40=OPEN|Clay_mass_gap=OPEN|float_used=0|json=0
