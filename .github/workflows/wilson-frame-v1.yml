@@ -1,0 +1,56 @@
+name: Wilson frame V1 (derived SU(2) Wilson frame operator; prospective predictions)
+on:
+  pull_request:
+    paths:
+      - wilson_frame_exact.py
+      - tests/test_wilson_frame_exact.py
+      - docs/WILSON-FRAME-V1-PREDICTION.hbp
+      - docs/WILSON-FRAME-V1-RECEIPT.hbp
+      - docs/WILSON-FRAME-V1.md
+      - .github/workflows/wilson-frame-v1.yml
+  push:
+    paths:
+      - wilson_frame_exact.py
+      - tests/test_wilson_frame_exact.py
+      - docs/WILSON-FRAME-V1-PREDICTION.hbp
+      - docs/WILSON-FRAME-V1-RECEIPT.hbp
+      - docs/WILSON-FRAME-V1.md
+      - .github/workflows/wilson-frame-v1.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-wilson-frame-v1:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify predictions frozen before implementation
+        run: |
+          set -euo pipefail
+          PIN=ca966f4c6dfc8de3b04bd3fed2ff1c4a9b404e67
+          P=docs/WILSON-FRAME-V1-PREDICTION.hbp
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$P" | grep -Fq 'FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS'
+          git show "$PIN:$P" | grep -Fq 'kind=PROSPECTIVE'
+          git diff --quiet "$PIN" HEAD -- "$P"
+          for f in wilson_frame_exact.py tests/test_wilson_frame_exact.py docs/WILSON-FRAME-V1-RECEIPT.hbp; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the prediction freeze" >&2
+              exit 1
+            fi
+          done
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*|import math|from math' wilson_frame_exact.py
+      - name: Replay, predictions and tamper controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_wilson_frame_exact -v
+          python3 -I -B wilson_frame_exact.py | cmp - docs/WILSON-FRAME-V1-RECEIPT.hbp
