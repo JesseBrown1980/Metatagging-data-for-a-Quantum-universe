@@ -25,15 +25,15 @@ Min–max on both bounds for K^{1/2} B K^{1/2}, with λ₀ ≤ 1 and the Jensen 
 
   e^{−48β} κ₁² ≤ λ₁/λ₀ ≤ e^{24β} κ₁².
 
-| β | Window for λ₁/λ₀ (rounded outward) | Proved strong-end bound | Verdict |
+| β | Window for λ₁/λ₀ (lower edge rounded down, upper rounded up) | Proved strong-end bound | Verdict |
 |---|---|---|---|
-| 1/1000 | [5.96·10⁻⁸, 6.41·10⁻⁸] | ≤ 9β = 0.009 (rank 0); ≤ 18β (VOL06) | consistent |
-| 1/100 | [3.87·10⁻⁶, 7.95·10⁻⁶] | ≤ 0.09 | consistent |
-| 1/18 | [1.34·10⁻⁵, 7.32·10⁻⁴] | ≤ 0.5 | consistent |
-| 1/10 | [5.14·10⁻⁶, 6.89·10⁻³] | ≤ 0.9 | consistent; the true ratio is at least 130 times below the bound |
-| 11/100 | [3.85·10⁻⁶, 1.06·10⁻²] | ≤ 0.99 | consistent |
-| 1/5 | [1.69·10⁻⁷, 0.303] | rank 0 does not apply | window informative |
-| 13/40, 1/3, 17/50 | lower edge ≈ 10⁻⁶; upper edge > 1 | the R72 bound needs sides divisible by 8; not claimed on 2³ | window uninformative |
+| 1/1000 | [5.95·10⁻⁸, 6.41·10⁻⁸] | ≤ 9β = 0.009 (rank 0); ≤ 18β (VOL06) | consistent |
+| 1/100 | [3.86·10⁻⁶, 7.95·10⁻⁶] | ≤ 0.09 | consistent |
+| 1/18 | [1.33·10⁻⁵, 7.32·10⁻⁴] | ≤ 0.5 | consistent |
+| 1/10 | [5.13·10⁻⁶, 6.89·10⁻³] | ≤ 0.9 | consistent; the true ratio is at least 130 times below the bound |
+| 11/100 | [3.84·10⁻⁶, 1.06·10⁻²] | ≤ 0.99 | consistent |
+| 1/5 | [1.68·10⁻⁷, 0.303] | rank 0 does not apply | window informative |
+| 13/40, 1/3, 17/50 | lower edge above 5.8·10⁻⁷; upper edge > 1 | the R72 bound needs sides divisible by 8; not claimed on 2³ | window uninformative |
 
 **Verdicts.** The test can fail: it would if the exact lower edge ever exceeded a proved upper bound. It does not. The proved floors are sound but loose by orders of magnitude at small volume. The small-torus window stops carrying information near β ≈ 0.23, below the strong-end frontier at 0.34.
 
