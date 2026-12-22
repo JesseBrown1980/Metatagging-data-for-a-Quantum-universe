@@ -43,8 +43,14 @@ A frame-by-frame universe carries a mass gap only through a **positive** transfe
 2. **Done (rank 1):** exact quarter decimation, then Dobrushin for the remaining links (beta <= 23/125 = 0.184; activity u = 0.0459).
 3. **Done (S1, rank 0 in Kantorovich form):** geodesic Wasserstein influence, alpha_W <= 3*sqrt(3)*beta, mixing for beta < 1/(3*sqrt(3)) ≈ 0.19245 (activity u = 0.048).
 4. **Done (S1 at rank 1):** Kantorovich influence for the decimated law, mixing for beta <= 3033/10000 (activity u = 0.0755); the analytic steps are a written proof awaiting independent human review.
-5. **Next (S2'):** rank 2: a second exactly integrable subset of the remaining links.
-6. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria.
+5. **Done (rank 2):** a second exact decimation; Wilson mixing for beta <= 13/40 (PR #20).
+6. **Done (Review 69):** individual density costs and a conditional-variance lift; beta <= 163/500, heat-bath gap > 1/274 at 13/40 (PR #21).
+7. **Done (rank 3):** a direct third elimination; beta <= 1/3, heat-bath gap > 1/47 at 13/40 (PR #22).
+8. **Done (Review 72):** revised comparison; **beta <= 17/50 = 0.34**, heat-bath gap > 1/1648 there. A signed-time comparison gives the lattice transfer bound m_lat >= log z per frame: > 2/21 at 17/50 and > 2/3 at 13/40, uniform in spatial volume, at fixed spacing (PR #23; corrected page 6 in PR #24).
+9. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria. The single-link comparisons stop near beta ≈ 0.342, where the one-link series bounds end.
+10. **Next (frame loop):** replace the chosen toy kernel in the frame engine by the transfer derived from the Wilson action.
+
+Items 1-8 are integer checks of written proofs, replayed in CI and mirrored in the [4D repository's atlas](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/README.md). The repository owner read rank 2 and Review 72; there is no external review. All of it is strong coupling at a fixed lattice spacing: the measured SU(2) gap sits at beta = 5/2, and the continuum mass gap is OPEN.
 
 ## Exact finite frame and gauge reference (21 November 2026)
 
