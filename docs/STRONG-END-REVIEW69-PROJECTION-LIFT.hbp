@@ -1,0 +1,6 @@
+CENSUS|scale=10000|rows=182|neighbours=76|row_max=19602|loads=394911,394911,426984,426984,440908,440908,481584,481584,513903,513903
+COARSE|inverse_lt=1093777/750|target=1500|conditional=YES
+LOCAL|first_inverse_lt=1028922887819/2560000000|full_inverse_lt=3352103533750497349/4121187840000000|target=814|conditional=YES
+PRECISE|first_inverse_le=16225705299985480101885617/40900842506747922176192|full_inverse_le=52862195701569274692890853226495/65843771400220568288198753088|inverse_lt=803|bound_below_802=NO|conditional=YES
+BINARY|tables=256|tests=32000|violations=0|zero_correlation_mutation_fails=6528
+PASS|integer_arithmetic_only=YES|analysis=WRITTEN|physical_gap=OPEN|continuum=OPEN

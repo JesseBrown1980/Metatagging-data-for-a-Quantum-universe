@@ -1,0 +1,100 @@
+name: Strong-end Review 69 follow-up (individual costs, variance lift; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - ym4_rank2.py
+      - ym4_followup69.py
+      - ym4_projection_lift.py
+      - check69.py
+      - tests/test_strong_end_review69.py
+      - docs/STRONG-END-REVIEW69-REPLAY-TARGETS.md
+      - docs/STRONG-END-REVIEW69-FOLLOWUP.hbp
+      - docs/STRONG-END-REVIEW69-FOLLOWUP-WEIGHTS.hbp
+      - docs/STRONG-END-REVIEW69-PROJECTION-LIFT.hbp
+      - docs/STRONG-END-REVIEW69.md
+      - .github/workflows/strong-end-review69.yml
+  push:
+    paths:
+      - ym4_rank2.py
+      - ym4_followup69.py
+      - ym4_projection_lift.py
+      - check69.py
+      - tests/test_strong_end_review69.py
+      - docs/STRONG-END-REVIEW69-REPLAY-TARGETS.md
+      - docs/STRONG-END-REVIEW69-FOLLOWUP.hbp
+      - docs/STRONG-END-REVIEW69-FOLLOWUP-WEIGHTS.hbp
+      - docs/STRONG-END-REVIEW69-PROJECTION-LIFT.hbp
+      - docs/STRONG-END-REVIEW69.md
+      - .github/workflows/strong-end-review69.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-review69:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify replication targets frozen before the checker import
+        run: |
+          set -euo pipefail
+          PIN=5e22279717653acec68535c2577c19d26cbee3b8
+          T=docs/STRONG-END-REVIEW69-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          for h in 10cea6828d6982ffde62ae735d33d1efea51c2ce7cc6305ee153e00f25145bd6 \
+                   f31d5e2a9734c01479241e8ddec8a28b8dbcafc200259e28364472eeac68454d \
+                   a4af94765c0510aff6808f99eb8d07c5af6cb0b41ec8c26bd3ec0745cd75d35a; do
+            git show "$PIN:$T" | grep -Fq "$h"
+          done
+          git diff --quiet "$PIN" HEAD -- "$T"
+          for f in ym4_followup69.py ym4_projection_lift.py check69.py tests/test_strong_end_review69.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the target freeze" >&2
+              exit 1
+            fi
+          done
+      - name: Original checker bytes and receipts
+        run: |
+          set -euo pipefail
+          sha256sum -c - <<'SUMS'
+          10cea6828d6982ffde62ae735d33d1efea51c2ce7cc6305ee153e00f25145bd6  ym4_followup69.py
+          f31d5e2a9734c01479241e8ddec8a28b8dbcafc200259e28364472eeac68454d  ym4_projection_lift.py
+          a4af94765c0510aff6808f99eb8d07c5af6cb0b41ec8c26bd3ec0745cd75d35a  check69.py
+          8d493539b858d43a3a55765fd1e81943629e8304c16ffdde114391a8caaf127a  ym4_rank2.py
+          3bbbfd1bec3110868c685027f6ad97c7bcad36309b4caf073b824b12e5d791ea  docs/STRONG-END-REVIEW69-FOLLOWUP.hbp
+          20b7c5838a7fa29ae30f503125f8fb140fc547078ac1a7fd6702196cb0e885b4  docs/STRONG-END-REVIEW69-FOLLOWUP-WEIGHTS.hbp
+          f34b37dbbab5083833063835acffe92c485c206afa3d8d3f8f5c4123e7f215de  docs/STRONG-END-REVIEW69-PROJECTION-LIFT.hbp
+          SUMS
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' ym4_followup69.py ym4_projection_lift.py check69.py
+      - name: Replay, frozen targets and mutation controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_strong_end_review69 -v
+      - name: Deterministic receipts (normal and -O)
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-review69
+          python3 -I -B ym4_followup69.py > build/strong-end-review69/FOLLOWUP.hbp
+          python3 -I -B -O ym4_followup69.py > build/strong-end-review69/FOLLOWUP-O.hbp
+          python3 -I -B ym4_followup69.py --weights > build/strong-end-review69/FOLLOWUP-WEIGHTS.hbp
+          python3 -I -B ym4_projection_lift.py > build/strong-end-review69/PROJECTION-LIFT.hbp
+          python3 -I -B -O ym4_projection_lift.py > build/strong-end-review69/PROJECTION-LIFT-O.hbp
+          cmp build/strong-end-review69/FOLLOWUP.hbp build/strong-end-review69/FOLLOWUP-O.hbp
+          cmp build/strong-end-review69/PROJECTION-LIFT.hbp build/strong-end-review69/PROJECTION-LIFT-O.hbp
+          cmp docs/STRONG-END-REVIEW69-FOLLOWUP.hbp build/strong-end-review69/FOLLOWUP.hbp
+          cmp docs/STRONG-END-REVIEW69-FOLLOWUP-WEIGHTS.hbp build/strong-end-review69/FOLLOWUP-WEIGHTS.hbp
+          cmp docs/STRONG-END-REVIEW69-PROJECTION-LIFT.hbp build/strong-end-review69/PROJECTION-LIFT.hbp
+          sha256sum build/strong-end-review69/*.hbp > build/strong-end-review69/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-review69
+          path: build/strong-end-review69/
+          retention-days: 90
+          if-no-files-found: warn
