@@ -1,0 +1,80 @@
+name: Strong-end rank 3 (direct third elimination, beta <= 1/3; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - ym4_rank3.py
+      - tests/test_strong_end_rank3.py
+      - docs/STRONG-END-RANK3-REPLAY-TARGETS.md
+      - docs/STRONG-END-RANK3-RECEIPT.hbp
+      - docs/STRONG-END-RANK3-WEIGHTS.hbp
+      - docs/STRONG-END-RANK3.md
+      - .github/workflows/strong-end-rank3.yml
+  push:
+    paths:
+      - ym4_rank3.py
+      - tests/test_strong_end_rank3.py
+      - docs/STRONG-END-RANK3-REPLAY-TARGETS.md
+      - docs/STRONG-END-RANK3-RECEIPT.hbp
+      - docs/STRONG-END-RANK3-WEIGHTS.hbp
+      - docs/STRONG-END-RANK3.md
+      - .github/workflows/strong-end-rank3.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-rank3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify replication targets frozen before the checker import
+        run: |
+          set -euo pipefail
+          PIN=8f48ee189c566e2fbbe6fdec143563baec8814f1
+          T=docs/STRONG-END-RANK3-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git show "$PIN:$T" | grep -Fq '41d1e3ccf2779f2b046ae026d0625bcb8f5b3b6b155f114fcc4853fe7e15317e'
+          git diff --quiet "$PIN" HEAD -- "$T"
+          for f in ym4_rank3.py tests/test_strong_end_rank3.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the target freeze" >&2
+              exit 1
+            fi
+          done
+      - name: Original checker bytes and receipts
+        run: |
+          set -euo pipefail
+          sha256sum -c - <<'SUMS'
+          41d1e3ccf2779f2b046ae026d0625bcb8f5b3b6b155f114fcc4853fe7e15317e  ym4_rank3.py
+          f15a44f41fbb0b8373863874758d2ed4bd7b2b27bf88e232eaca4834b2cf8868  docs/STRONG-END-RANK3-RECEIPT.hbp
+          9afe6cfed85e544eb0e180959762c743c542a1653641e8dd7ddb4d448771dd73  docs/STRONG-END-RANK3-WEIGHTS.hbp
+          SUMS
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' ym4_rank3.py
+      - name: Replay, frozen targets and mutation controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_strong_end_rank3 -v
+      - name: Deterministic receipts (normal and -O)
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-rank3
+          python3 -I -B ym4_rank3.py > build/strong-end-rank3/RANK3.hbp
+          python3 -I -B -O ym4_rank3.py > build/strong-end-rank3/RANK3-O.hbp
+          python3 -I -B ym4_rank3.py --weights > build/strong-end-rank3/RANK3-WEIGHTS.hbp
+          cmp build/strong-end-rank3/RANK3.hbp build/strong-end-rank3/RANK3-O.hbp
+          cmp docs/STRONG-END-RANK3-RECEIPT.hbp build/strong-end-rank3/RANK3.hbp
+          cmp docs/STRONG-END-RANK3-WEIGHTS.hbp build/strong-end-rank3/RANK3-WEIGHTS.hbp
+          sha256sum build/strong-end-rank3/*.hbp > build/strong-end-rank3/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-rank3
+          path: build/strong-end-rank3/
+          retention-days: 90
+          if-no-files-found: warn
