@@ -1,0 +1,85 @@
+name: Strong-end Review 72 corrected edition (page 6 coefficient 150; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - verify_page6.py
+      - ym4_range72_corrected.py
+      - ym4_range71.py
+      - tests/test_strong_end_review72_corrected.py
+      - docs/STRONG-END-REVIEW72-CORRECTED-REPLAY-TARGETS.md
+      - docs/STRONG-END-REVIEW72-CORRECTED-REPLAY.sh
+      - docs/STRONG-END-REVIEW72-PAGE6.hbp
+      - docs/STRONG-END-REVIEW72-CORRECTED-RANGE*.hbp
+      - docs/STRONG-END-REVIEW72-RANGE*.hbp
+      - docs/YM4-comparison72-corrected.pdf
+      - .github/workflows/strong-end-review72-corrected.yml
+  push:
+    paths:
+      - verify_page6.py
+      - ym4_range72_corrected.py
+      - ym4_range71.py
+      - tests/test_strong_end_review72_corrected.py
+      - docs/STRONG-END-REVIEW72-CORRECTED-REPLAY-TARGETS.md
+      - docs/STRONG-END-REVIEW72-CORRECTED-REPLAY.sh
+      - docs/STRONG-END-REVIEW72-PAGE6.hbp
+      - docs/STRONG-END-REVIEW72-CORRECTED-RANGE*.hbp
+      - docs/STRONG-END-REVIEW72-RANGE*.hbp
+      - docs/YM4-comparison72-corrected.pdf
+      - .github/workflows/strong-end-review72-corrected.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-review72-corrected:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify replication targets frozen before the import
+        run: |
+          set -euo pipefail
+          PIN=92d5eafa8ccf13b44d98d6facad52278585b96f6
+          T=docs/STRONG-END-REVIEW72-CORRECTED-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          for h in 00b22d3befb466580cb6874f4ab21e1237ddc6e4e7b9eff4d29a4346abde53a8 \
+                   404a627af1a88c32195ba8eb2225ec75898d189459b7ef88b5178194d9fb5f1a \
+                   94f3fd5818cd6a12e60d0c8317a8635e1d3d1ba89708c0def13da8778dc89494 \
+                   2c612e9437609387735e0f0bb6d36121bb5e9e01541e0052880d574f9dd17b54 \
+                   9867939727b3827020c291410c8ce34daab0c1ee6ca503563922b070ee71682d \
+                   24bdfc8f86a7d4d40d5c4143c101ec8854a72df0e44a620108d2ca9df4e92f8c \
+                   1fc1914148f96efef0c17825832ae7972b133432901fac68551daef591bb00d5; do
+            git show "$PIN:$T" | grep -Fq "$h"
+          done
+          git diff --quiet "$PIN" HEAD -- "$T"
+          for f in verify_page6.py ym4_range72_corrected.py docs/STRONG-END-REVIEW72-PAGE6.hbp \
+                   docs/STRONG-END-REVIEW72-CORRECTED-RANGE.hbp docs/YM4-comparison72-corrected.pdf \
+                   tests/test_strong_end_review72_corrected.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the target freeze" >&2
+              exit 1
+            fi
+          done
+      - name: Script bytes and receipts
+        run: |
+          set -euo pipefail
+          sha256sum -c - <<'SUMS'
+          00b22d3befb466580cb6874f4ab21e1237ddc6e4e7b9eff4d29a4346abde53a8  verify_page6.py
+          404a627af1a88c32195ba8eb2225ec75898d189459b7ef88b5178194d9fb5f1a  ym4_range72_corrected.py
+          4548a5eaa7defed56a8ff78d1eb249b3f53aa6d0bcb341af5f483b72b63e0389  ym4_range71.py
+          94f3fd5818cd6a12e60d0c8317a8635e1d3d1ba89708c0def13da8778dc89494  docs/STRONG-END-REVIEW72-CORRECTED-REPLAY.sh
+          2c612e9437609387735e0f0bb6d36121bb5e9e01541e0052880d574f9dd17b54  docs/YM4-comparison72-corrected.pdf
+          9867939727b3827020c291410c8ce34daab0c1ee6ca503563922b070ee71682d  docs/STRONG-END-REVIEW72-PAGE6.hbp
+          24bdfc8f86a7d4d40d5c4143c101ec8854a72df0e44a620108d2ca9df4e92f8c  docs/STRONG-END-REVIEW72-CORRECTED-RANGE.hbp
+          1fc1914148f96efef0c17825832ae7972b133432901fac68551daef591bb00d5  docs/STRONG-END-REVIEW72-CORRECTED-RANGE-WEIGHTS.hbp
+          SUMS
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' verify_page6.py ym4_range72_corrected.py
+      - name: Replay, frozen targets and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_strong_end_review72_corrected -v
