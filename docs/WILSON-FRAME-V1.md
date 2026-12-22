@@ -33,9 +33,9 @@ Min–max on both bounds for K^{1/2} B K^{1/2}, with λ₀ ≤ 1 and the Jensen 
 | 1/10 | [5.13·10⁻⁶, 6.89·10⁻³] | ≤ 0.9 | consistent; the true ratio is at least 130 times below the bound |
 | 11/100 | [3.84·10⁻⁶, 1.06·10⁻²] | ≤ 0.99 | consistent |
 | 1/5 | [1.68·10⁻⁷, 0.303] | rank 0 does not apply | window informative |
-| 13/40, 1/3, 17/50 | lower edge above 5.8·10⁻⁷; upper edge > 1 | the R72 bound needs sides divisible by 8; not claimed on 2³ | window uninformative |
+| 13/40, 1/3, 17/50 | lower edge above 5.8·10⁻¹⁰; upper edge > 1 | the R72 bound needs sides divisible by 8; not claimed on 2³ | window uninformative |
 
-**Verdicts.** The test can fail: it would if the exact lower edge ever exceeded a proved upper bound. It does not. The proved floors are sound but loose by orders of magnitude at small volume. The small-torus window stops carrying information near β ≈ 0.23, below the strong-end frontier at 0.34.
+**Verdicts.** The test can fail: it would if the exact lower edge ever exceeded a proved upper bound. It does not. The proved floors are sound but loose by orders of magnitude at small volume. The small-torus window stops carrying information between β = 1/5 and 13/40 (near 0.235, by an untrusted estimate), below the strong-end frontier at 0.34.
 
 | Prediction | Result | Status |
 |---|---|---|
