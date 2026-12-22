@@ -1,0 +1,81 @@
+name: Strong-end rank 2 (second exact decimation, post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - ym4_rank2.py
+      - tests/test_strong_end_rank2.py
+      - docs/STRONG-END-RANK2-REPLAY-TARGETS.md
+      - docs/STRONG-END-RANK2-RECEIPT.hbp
+      - docs/STRONG-END-RANK2-WEIGHTS.hbp
+      - docs/STRONG-END-RANK2.md
+      - .github/workflows/strong-end-rank2.yml
+  push:
+    paths:
+      - ym4_rank2.py
+      - tests/test_strong_end_rank2.py
+      - docs/STRONG-END-RANK2-REPLAY-TARGETS.md
+      - docs/STRONG-END-RANK2-RECEIPT.hbp
+      - docs/STRONG-END-RANK2-WEIGHTS.hbp
+      - docs/STRONG-END-RANK2.md
+      - .github/workflows/strong-end-rank2.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-rank2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify replication targets frozen before the checker import
+        run: |
+          set -euo pipefail
+          PIN=b34da98e5601d99cebe09a9c27b2d4aeb87569cf
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:docs/STRONG-END-RANK2-REPLAY-TARGETS.md" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git show "$PIN:docs/STRONG-END-RANK2-REPLAY-TARGETS.md" | grep -Fq '8d493539b858d43a3a55765fd1e81943629e8304c16ffdde114391a8caaf127a'
+          git diff --quiet "$PIN" HEAD -- docs/STRONG-END-RANK2-REPLAY-TARGETS.md
+          if git cat-file -e "$PIN:ym4_rank2.py" 2>/dev/null; then
+            echo 'rank-2 checker already present at the target freeze' >&2
+            exit 1
+          fi
+          if git cat-file -e "$PIN:tests/test_strong_end_rank2.py" 2>/dev/null; then
+            echo 'rank-2 tests already present at the target freeze' >&2
+            exit 1
+          fi
+      - name: Original checker bytes
+        run: |
+          set -euo pipefail
+          echo '8d493539b858d43a3a55765fd1e81943629e8304c16ffdde114391a8caaf127a  ym4_rank2.py' | sha256sum -c -
+          echo '2bf3f4566d2fd61fd28c798e00dec3cae64f0e77c17c64e6af3a7b21b4b08c3e  docs/STRONG-END-RANK2-RECEIPT.hbp' | sha256sum -c -
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' ym4_rank2.py
+      - name: Replay, frozen targets and mutation controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_strong_end_rank2 -v
+      - name: Deterministic receipt (normal and -O)
+        run: |
+          set -euo pipefail
+          mkdir -p build/strong-end-rank2
+          python3 -I -B ym4_rank2.py > build/strong-end-rank2/FIRST.hbp
+          python3 -I -B -O ym4_rank2.py > build/strong-end-rank2/OPTIMIZED.hbp
+          python3 -I -B ym4_rank2.py --weights > build/strong-end-rank2/WEIGHTS.hbp
+          cmp build/strong-end-rank2/FIRST.hbp build/strong-end-rank2/OPTIMIZED.hbp
+          cmp docs/STRONG-END-RANK2-RECEIPT.hbp build/strong-end-rank2/FIRST.hbp
+          cmp docs/STRONG-END-RANK2-WEIGHTS.hbp build/strong-end-rank2/WEIGHTS.hbp
+          grep -Fq 'RECOUNT|entries=198744|mismatches=0|' build/strong-end-rank2/FIRST.hbp
+          grep -Fq '|cap=997/1000|' build/strong-end-rank2/FIRST.hbp
+          grep -Fq 'transfer_matrix_and_continuum=OPEN' build/strong-end-rank2/FIRST.hbp
+          sha256sum build/strong-end-rank2/*.hbp > build/strong-end-rank2/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exact-strong-end-rank2
+          path: build/strong-end-rank2/
+          retention-days: 90
+          if-no-files-found: warn
