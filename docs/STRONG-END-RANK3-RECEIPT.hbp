@@ -1,0 +1,46 @@
+OVERLAP|rows=11648|row_max=19602|scale=10000|loads_each_128=394911,426984,440908,481584,513903
+PACK|resources=14|eligible=170|subsets_size_0_to_4=1,170,1366,614,5
+DIRECT|rotation_pairs=3600|remaining_H=15600|slots=[8, 28, 240, 672]|unwrapped=132,161,132,161
+UNWRAPPED|rows=182|slots=27|cuts=5|mismatches=0
+SCALARS|tilt=169/235|osc=4225/3408|H_ceil_1e9=67515585|third_mean=1/5|second=3/10
+ENDPOINT|beta=13/40|max_E_ceil_1e9=1021546265
+CUT|id=1|hi_ceil_1e9=939559148
+CUT|id=2|hi_ceil_1e9=938021338
+CUT|id=3|hi_ceil_1e9=936668669
+WITNESS|links=178|peak=14303016967138558797332957791354861/15270092232812500000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3020606|a_ceil_1e9=3029757|b_ceil_1e9=70680422|inverse_ceil_1e6=15789973,17953855,22601465,46682984|full_inverse_strict_lt=47
+CUT|id=4|hi_ceil_1e9=938861953
+CUT|id=5|hi_ceil_1e9=938021338
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+SCALARS|tilt=345397/477615|osc=8634925/6925104|H_ceil_1e9=67833037|third_mean=1/5|second=3/10
+ENDPOINT|beta=163/500|max_E_ceil_1e9=1021818489
+CUT|id=1|hi_ceil_1e9=946372203
+CUT|id=2|hi_ceil_1e9=944840134
+CUT|id=3|hi_ceil_1e9=943493206
+WITNESS|links=178|peak=135194903991778565369031166684738247/143291868108000000000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3059763|a_ceil_1e9=3069153|b_ceil_1e9=71673913|inverse_ceil_1e6=17696987,20019714,25137327,51972458|full_inverse_strict_lt=52
+CUT|id=4|hi_ceil_1e9=945677382
+CUT|id=5|hi_ceil_1e9=944840134
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+SCALARS|tilt=42471/57445|osc=353925/277424|H_ceil_1e9=69109749|third_mean=1/5|second=3/10
+ENDPOINT|beta=33/100|max_E_ceil_1e9=1022934221
+CUT|id=1|hi_ceil_1e9=973986491
+CUT|id=2|hi_ceil_1e9=972478791
+CUT|id=3|hi_ceil_1e9=971156068
+WITNESS|links=178|peak=262619620182591009386186103157158619/270419584376500000000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3220485|a_ceil_1e9=3230890|b_ceil_1e9=75768477|inverse_ceil_1e6=34669337,38408193,47702819,98985509|full_inverse_strict_lt=99
+CUT|id=4|hi_ceil_1e9=973301744
+CUT|id=5|hi_ceil_1e9=972478791
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+SCALARS|tilt=195/259|osc=13/10|H_ceil_1e9=70182037|third_mean=1/5|second=3/10
+ENDPOINT|beta=1/3|max_E_ceil_1e9=1023897473
+CUT|id=1|hi_ceil_1e9=997447583
+CUT|id=2|hi_ceil_1e9=995961901
+CUT|id=3|hi_ceil_1e9=994660854
+WITNESS|links=178|peak=18197843243679955866677537742960099/18295525731700000000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3359545|a_ceil_1e9=3370870|b_ceil_1e9=79332541|inverse_ceil_1e6=187295862,203785868,250600715,521326740|full_inverse_strict_lt=522
+ABLATE|floor_1e9_rank2_inherited_no_rotation=1025495068,1026024941,1023572668
+CUT|id=4|hi_ceil_1e9=996771930
+CUT|id=5|hi_ceil_1e9=995961901
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+PASS|integer_checks=YES|analytic_proof=WRITTEN|heat_bath_gap=CONDITIONAL|physical_gap=OPEN|continuum=OPEN
