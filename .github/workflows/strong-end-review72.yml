@@ -1,0 +1,81 @@
+name: Strong-end Review 72 (revised comparison beta <= 17/50, signed time; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - ym4_range71.py
+      - ym4_bridge72.py
+      - compare72.py
+      - spacetime72.py
+      - ym4_rank3.py
+      - tests/test_strong_end_review72.py
+      - docs/STRONG-END-REVIEW72-REPLAY-TARGETS.md
+      - docs/STRONG-END-REVIEW72*.hbp
+      - docs/STRONG-END-REVIEW72.md
+      - .github/workflows/strong-end-review72.yml
+  push:
+    paths:
+      - ym4_range71.py
+      - ym4_bridge72.py
+      - compare72.py
+      - spacetime72.py
+      - ym4_rank3.py
+      - tests/test_strong_end_review72.py
+      - docs/STRONG-END-REVIEW72-REPLAY-TARGETS.md
+      - docs/STRONG-END-REVIEW72*.hbp
+      - docs/STRONG-END-REVIEW72.md
+      - .github/workflows/strong-end-review72.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-strong-end-review72:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify replication targets frozen before the import
+        run: |
+          set -euo pipefail
+          PIN=c37781de12a139b614a1ae3d231fd662d292ff8a
+          T=docs/STRONG-END-REVIEW72-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          for h in 4548a5eaa7defed56a8ff78d1eb249b3f53aa6d0bcb341af5f483b72b63e0389 \
+                   08b8e3da7d4536ccee6f72e74f2c369936d155910638977909cdd7ea600009d9 \
+                   c6d693b7dcf91720d292942a79a320c989bf78d9115b0ac2269bd46b10cced22 \
+                   1966448f3e6d2e69748fb46e87eede563a1c0ba0c8439ccf960a2017c048f7f0; do
+            git show "$PIN:$T" | grep -Fq "$h"
+          done
+          git diff --quiet "$PIN" HEAD -- "$T"
+          for f in ym4_range71.py ym4_bridge72.py compare72.py spacetime72.py tests/test_strong_end_review72.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the target freeze" >&2
+              exit 1
+            fi
+          done
+      - name: Script bytes and receipts
+        run: |
+          set -euo pipefail
+          sha256sum -c - <<'SUMS'
+          4548a5eaa7defed56a8ff78d1eb249b3f53aa6d0bcb341af5f483b72b63e0389  ym4_range71.py
+          08b8e3da7d4536ccee6f72e74f2c369936d155910638977909cdd7ea600009d9  ym4_bridge72.py
+          c6d693b7dcf91720d292942a79a320c989bf78d9115b0ac2269bd46b10cced22  compare72.py
+          1966448f3e6d2e69748fb46e87eede563a1c0ba0c8439ccf960a2017c048f7f0  spacetime72.py
+          41d1e3ccf2779f2b046ae026d0625bcb8f5b3b6b155f114fcc4853fe7e15317e  ym4_rank3.py
+          1bb4490d49595a34226cdbd5d4ef7ffb340fee9b485509b9c71c8cd57ae66a3b  docs/STRONG-END-REVIEW72-RANGE.hbp
+          56d74a0fdc479333c3613243612827696cb7d906cdcbde5ead79b9bda81214d6  docs/STRONG-END-REVIEW72-RANGE-WEIGHTS.hbp
+          de44ab51f736a6e4fa7d9c28ad007be337b8ba42e4ff35f05ced479da502e7d2  docs/STRONG-END-REVIEW72-BRIDGE.hbp
+          cb302ac961ef108a1a8e4d81ed8fbf347a9c50599aeea8f0a4302f3a7a6616eb  docs/STRONG-END-REVIEW72-BRIDGE-WEIGHTS.hbp
+          059e2198914baeead1da8913e9e49d6bfb63c762111f4f08b365424ac7ebb739  docs/STRONG-END-REVIEW72-COMPARE.hbp
+          abbded6b0d89f0ab3c9e23e026601bf16336eaed6c4da999a28f726d26372b20  docs/STRONG-END-REVIEW72-SPACETIME.hbp
+          SUMS
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' ym4_range71.py ym4_bridge72.py compare72.py spacetime72.py
+      - name: Replay, frozen targets, cross-checks and mutation controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_strong_end_review72 -v
