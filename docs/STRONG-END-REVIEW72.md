@@ -55,9 +55,28 @@ The orbit construction gives exactly the same peak fractions as both lattice che
 - These hold on spatial tori with sides divisible by 8 and infinite time, at fixed lattice spacing.
 - The rate is uniform in the spatial volume.
 
-## Known slip
+## Known slip (corrected)
 
-Page 6 writes d₀ with 125t²/384; the correct coefficient is 150t²/384. With 150 the variance budget is 0.0051240 < 0.0052 at 17/50, so H and every matrix are unchanged.
+The first edition's page 6 writes d₀ with 125t²/384; the correct coefficient is 150t²/384. With 150 the variance budget is 0.0051240 < 0.0052 at 17/50, so H and every matrix are unchanged.
+
+The outside AI issued a [corrected edition](YM4-comparison72-corrected.pdf) on the same day. Only page 6, the status paragraph on page 1, the record on page 14 and the footers changed. Its checker [`verify_page6.py`](../verify_page6.py) and the rebuilt [`ym4_range72_corrected.py`](../ym4_range72_corrected.py) are replayed against targets frozen first ([targets](STRONG-END-REVIEW72-CORRECTED-REPLAY-TARGETS.md), `tests/test_strong_end_review72_corrected.py`):
+
+| β | Budget with 150, rounded up | Corrected `delta_var_ceil` (×10⁻⁶) | First edition (125) |
+|---|---|---|---|
+| 13/40 | 0.0046712 | 4672 | 4524 |
+| 1/3 | 0.0049174 | 4918 | 4754 |
+| 169/500 | 0.0050611 | 5062 | 4888 |
+| 17/50 | 0.0051240 | 5124 | 4947 |
+
+Only these four lines change in each corrected receipt. Lowering the cap to 0.0051 fails at 17/50 with 150 but not with 125, so the control separates the two.
+
+| Target (`92d5eaf`) | Replay | Status |
+|---|---|---|
+| C1 `verify_page6.py` | four endpoints below 13/2500; normal and `-O` identical; inflated 300 rejected | MEASURED_PASS |
+| C2 derived file | one substitution, 125 → 150 | MEASURED_PASS |
+| C3 corrected receipts | equal to the Review 72 receipts with four ceilings replaced; normal and `-O` identical | MEASURED_PASS |
+| C4 agreement | 4672, 4918, 5062, 5124 from both computations | MEASURED_PASS |
+| C5 controls | B = 4 coefficient and cap 0.0051 rejected; uncorrected file passes cap 0.0051 | MEASURED_PASS |
 
 ## Scope
 

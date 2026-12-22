@@ -1,0 +1,47 @@
+OVERLAP|rows=11648|row_max=19602|scale=10000|loads_each_128=394911,426984,440908,481584,513903
+PACK|resources=14|eligible=170|subsets_size_0_to_4=1,170,1366,614,5
+DIRECT|rotation_pairs=3600|remaining_H=15600|slots=[8, 28, 240, 672]|unwrapped=132,161,132,161
+CLASSES|raw=144,1800,11880,12600,67140,5400,0,0,0,0,17680,1200,120
+UNWRAPPED|rows=182|original_slots=27|new_slots=13|cuts=5|mismatches=0
+RANGE|tilt_ceil=719404|delta_var_ceil=4672|H_ceil=53470|mean_ceil=152487
+ENDPOINT|beta=13/40|max_ratio_ceil_1e9=1021546265|max_density_ceil_1e9=1015198152
+CUT|id=1|lo_floor_1e9=904096546|hi_ceil_1e9=904096574
+CUT|id=2|lo_floor_1e9=902132097|hi_ceil_1e9=902132155
+CUT|id=3|lo_floor_1e9=900252022|hi_ceil_1e9=900252039
+WITNESS|links=178|peak=465137241774119735496890895129299/516674466520000000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=2844285|a_ceil_1e9=2852398|b_ceil_1e9=65708365|inverse_ceil_1e6=10025268,11712608,15106152,31533159|full_inverse_strict_lt=32
+CUT|id=4|lo_floor_1e9=903281314|hi_ceil_1e9=903281323
+CUT|id=5|lo_floor_1e9=902132097|hi_ceil_1e9=902132155
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+RANGE|tilt_ceil=753175|delta_var_ceil=4918|H_ceil=55593|mean_ceil=159484
+ENDPOINT|beta=1/3|max_ratio_ceil_1e9=1023897473|max_density_ceil_1e9=1016845206
+CUT|id=1|lo_floor_1e9=957660343|hi_ceil_1e9=957660368
+CUT|id=2|lo_floor_1e9=955703826|hi_ceil_1e9=955703880
+CUT|id=3|lo_floor_1e9=953833393|hi_ceil_1e9=953833409
+WITNESS|links=178|peak=1756447077327711895465912304214971/1841461057030000000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3150980|a_ceil_1e9=3160940|b_ceil_1e9=73254898|inverse_ceil_1e6=21660686,24315905,30814603,64980911|full_inverse_strict_lt=65
+CUT|id=4|lo_floor_1e9=956854148|hi_ceil_1e9=956854156
+CUT|id=5|lo_floor_1e9=955703826|hi_ceil_1e9=955703880
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+RANGE|tilt_ceil=772317|delta_var_ceil=5062|H_ceil=56791|mean_ceil=163458
+ENDPOINT|beta=169/500|max_ratio_ceil_1e9=1025298671|max_density_ceil_1e9=1017825705
+CUT|id=1|lo_floor_1e9=988592951|hi_ceil_1e9=988592975
+CUT|id=2|lo_floor_1e9=986644104|hi_ceil_1e9=986644155
+CUT|id=3|lo_floor_1e9=984782182|hi_ceil_1e9=984782198
+WITNESS|links=178|peak=4573502446782715908503741433918007/4644176611456250000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3333494|a_ceil_1e9=3344643|b_ceil_1e9=77780067|inverse_ceil_1e6=65712508,72043417,90266685,191274222|full_inverse_strict_lt=192
+CUT|id=4|lo_floor_1e9=987793386|hi_ceil_1e9=987793394
+CUT|id=5|lo_floor_1e9=986644104|hi_ceil_1e9=986644155
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+RANGE|tilt_ceil=780570|delta_var_ceil=5124|H_ceil=57305|mean_ceil=165174
+ENDPOINT|beta=17/50|max_ratio_ceil_1e9=1025918450|max_density_ceil_1e9=1018259148
+CUT|id=1|lo_floor_1e9=1002060166|hi_ceil_1e9=1002060189
+CUT|id=2|lo_floor_1e9=1000115309|hi_ceil_1e9=1000115360
+CUT|id=3|lo_floor_1e9=998257713|hi_ceil_1e9=998257728
+WITNESS|links=178|peak=250009615251334874715953545474106971/250445960339500000000000000000000000|type=[(7, 3, 0), (9, 3, 1)]
+LIFT|delta_ceil_1e9=3414163|a_ceil_1e9=3425859|b_ceil_1e9=79788104|inverse_ceil_1e6=573963057,622724797,776153337,1647702210|full_inverse_strict_lt=1648
+CONTROLS|floor_1e9_ratio_inherited=1008642917,1036171560
+CUT|id=4|lo_floor_1e9=1001263786|hi_ceil_1e9=1001263794
+CUT|id=5|lo_floor_1e9=1000115309|hi_ceil_1e9=1000115360
+PHYSICAL|new_hidden=256|survivors=11392|mismatches=0
+PASS|integer_checks=YES|analytic_proof=WRITTEN|heat_bath_gap=CONDITIONAL|physical_gap=OPEN|continuum=OPEN
