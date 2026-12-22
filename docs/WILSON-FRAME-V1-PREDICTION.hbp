@@ -1,0 +1,12 @@
+PREDICTION|id=WILSON-FRAME-V1|phase=FROZEN_BEFORE_IMPLEMENTATION_AND_TESTS|date=2026-12-22|kind=PROSPECTIVE|json=0
+PREDICTION|kernel=DERIVED_FROM_SU2_WILSON_ACTION|one_link_frame_eigenvalues=kappa_r=I_(r+1)(beta)/I_1(beta)|replaces=CHOSEN_TOY_KERNEL_3,1;1,3|json=0
+PREDICTION|grid=1/1000,1/100,1/18,1/10,11/100,1/5,13/40,1/3,17/50|arithmetic=INTEGER_ONLY|bessel=RATIONAL_SERIES_WITH_TAIL|json=0
+PREDICTION|W1_order=1>kappa1>kappa2>kappa3>kappa4>0|all_grid=PASS|wilson_frame_positive=PASS|json=0
+PREDICTION|W2_kappa1_lt_beta_over_4|all_grid=PASS|json=0
+PREDICTION|W3_torus=spatial_2^3|window=exp(-48beta)kappa1^2<=lambda1/lambda0<=exp(24beta)kappa1^2|links=24|distinct_endpoints=24/24|winding_loops=12|json=0
+PREDICTION|W3_rank0_consistency=exp(-48beta)kappa1^2<9beta|grid_beta_lt_1/9=PASS|VOL06_consistency=exp(-48beta)kappa1^2<18beta|grid_beta_lt_1/18=PASS|json=0
+PREDICTION|W4_looseness_beta_1/10=exp(24beta)kappa1^2<9beta/100|PASS|json=0
+PREDICTION|W5_window_upper_below_1_at=1/1000,1/100,1/18,1/10,11/100,1/5|window_upper_at_least_1_at=13/40,1/3,17/50|json=0
+PREDICTION|W6_wilson_frame_positive=PASS|permutation_frame_V1_positive=REJECT|json=0
+PREDICTION|W7_axis_symmetry=hyperoctahedral_384_preserves_plaquette_set|tori=2^4,4^4|PASS|json=0
+SCOPE|window_sources=WG03_sandwich_plus_Jensen_vacuum_floor|R72_bound_on_2^3=NOT_CLAIMED_needs_sides_divisible_by_8|continuum_mass_gap=OPEN|json=0
