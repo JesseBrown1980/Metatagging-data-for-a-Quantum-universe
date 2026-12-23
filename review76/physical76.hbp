@@ -1,0 +1,4 @@
+LINKS|case=1|links=82944|solved=26112,15360,4096|dual_trees=768,768,0|references=48160
+PASS|case=1|physical_rows=433440|ceil_1e12=955522993894|mismatches=0
+LINKS|case=2|links=82944|solved=23552,14336,4096|dual_trees=128,1280,128|references=44608
+PASS|case=2|physical_rows=401472|ceil_1e12=970504688817|mismatches=0

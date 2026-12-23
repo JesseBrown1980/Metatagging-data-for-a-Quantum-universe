@@ -1,0 +1,59 @@
+name: Review 76 (special periodic models A and B; one shared wall; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - review76/**
+      - tests/test_review76.py
+      - docs/REVIEW76.md
+      - docs/REVIEW76-REPLAY-TARGETS.md
+      - docs/YM4-walls76.pdf
+      - .github/workflows/review76.yml
+  push:
+    paths:
+      - review76/**
+      - tests/test_review76.py
+      - docs/REVIEW76.md
+      - docs/REVIEW76-REPLAY-TARGETS.md
+      - docs/YM4-walls76.pdf
+      - .github/workflows/review76.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review76:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=501e2cc159f91eeae278a3b1578f4974dfea4878
+          T=docs/REVIEW76-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" review76/cells76.hbp review76/physical76.hbp review76/wall76.hbp \
+            review76/targets76.hbp
+          for f in review76/cells76.py review76/physical76.py review76/wall76.py docs/YM4-walls76.pdf; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/test_review76.py docs/REVIEW76.md; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then exit 1; fi
+          done
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' review76/*.py
+      - name: Replay, frozen targets, independent cell count and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review76 -v
