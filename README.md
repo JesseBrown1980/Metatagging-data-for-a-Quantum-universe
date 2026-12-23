@@ -13,6 +13,8 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
 | [`frame_matrix_exact.py`](frame_matrix_exact.py) | Stable particle IDs, canonical pixel records, SHA-256 frame commitments, deterministic frames and their exact inverse | MEASURED |
 | [`frame_operator_gauge_exact.py`](frame_operator_gauge_exact.py) | The 729-state frame step is a permutation, det(zI - T) = (z-1)^27 (z^3-1)^234, so it is **not** a positive transfer operator; exact Z2 gauge projector and Wilson moments for a chosen toy kernel | MEASURED |
 | [`wilson_frame_exact.py`](wilson_frame_exact.py) | Wilson frame V1: the frame operator derived from the SU(2) Wilson action (one-link eigenvalues I_(r+1)/I_1, positive), a rigorous window e^(-48 beta) kappa_1^2 <= lambda_1/lambda_0 <= e^(24 beta) kappa_1^2 on the spatial 2^3 torus, consistent with the proved strong-end bounds, and no preferred time axis ([note](docs/WILSON-FRAME-V1.md)). Prospective predictions W1-W7 frozen first | MEASURED_PASS; continuum OPEN |
+| [`review75/transfer75.py`](review75/transfer75.py), [`review75/join75.py`](review75/join75.py) | Review 75, **homogeneous action**: pointwise curvature is exactly 2 - 16 beta in one direction at the all-negative field; a sharper window for lambda_1/lambda_0 on one 2^3 spatial torus (0.005369 to 0.037444 at beta = 17/50, informative through 11/20); an isolated two-cube covariance at 5/2 ([note](docs/REVIEW75.md)). Post-exploration replay against outputs frozen first | MEASURED_PASS; written proof; continuum OPEN |
+| [`review75/periodic75.py`](review75/periodic75.py), [`review75/physical75.py`](review75/physical75.py) | Review 75, **special periodic model, not homogeneous Yang-Mills**: beta = 5/2 on 246 of 486 plaquettes per 3^4 cell and 1/5000 on the other 240; nine integer row certificates, 147,258 physical rows, 0 mismatches ([note](docs/REVIEW75.md)) | MEASURED_PASS; written proof; no change to the homogeneous record 17/50 |
 | [`strong_end_dobrushin_exact.py`](strong_end_dobrushin_exact.py) | 4D SU(2) Wilson lattice gauge theory: Dobrushin coefficient alpha <= 9*beta for 0 <= beta <= 1/3, so mixing for beta < 1/9 (classical bound: 1/18); certified character tails | MEASURED |
 | [`strong_end_decimation_exact.py`](strong_end_decimation_exact.py) | Rank 1: a 2-periodic quarter of the links meets every plaquette exactly once and is integrated out exactly (2 I1(beta r)/(beta r)); the remaining links then satisfy alpha_R <= ((75/4)beta^2 + (693/8)beta^4) exp(9 beta^2), so mixing for beta <= 23/125 = 0.184 | MEASURED |
 | [`strong_end_wasserstein_exact.py`](strong_end_wasserstein_exact.py) | Rank 0 in Kantorovich (Wasserstein) form with the geodesic metric: explicit flows bound the single-link influence by beta/(2*sqrt(3)) per unit distance, so alpha_W <= 3*sqrt(3)*beta and mixing for beta < 1/(3*sqrt(3)) ≈ 0.19245, above rank 1 without any decimation ([V1](docs/STRONG-END-WASSERSTEIN-V1.md)) | MEASURED |
@@ -50,8 +52,17 @@ A frame-by-frame universe carries a mass gap only through a **positive** transfe
 8. **Done (Review 72):** revised comparison; **beta <= 17/50 = 0.34**, heat-bath gap > 1/1648 there. A signed-time comparison gives the lattice transfer bound m_lat >= log z per frame: > 2/21 at 17/50 and > 2/3 at 13/40, uniform in spatial volume, at fixed spacing (PR #23; corrected page 6 in PR #24).
 9. **Next (S3):** finite-box (Dobrushin-Shlosman) criteria. The single-link comparisons stop near beta ≈ 0.342, where the one-link series bounds end.
 10. **Done (frame loop):** the [Wilson frame](docs/WILSON-FRAME-V1.md) replaces the chosen toy kernel with the transfer the Wilson action defines. Its one-link eigenvalues are I_(r+1)/I_1, all positive. On the spatial 2^3 torus, a rigorous window for the first spectral ratio is consistent with the proved bounds 9 beta and 18 beta. No axis is preferred as time (384 signed axis permutations).
+11. **Done (Review 75, homogeneous part):** everywhere-positive curvature is ruled out for beta > 1/8 (quotient 2 - 16 beta at one explicit field), and the 2^3-torus window is sharpened to 0.005369 < lambda_1/lambda_0 < 0.037444 at beta = 17/50 ([note](docs/REVIEW75.md)). The volume-uniform record stays at 17/50.
 
 Items 1-8 are integer checks of written proofs, replayed in CI and mirrored in the [4D repository's atlas](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/README.md). The repository owner read rank 2 and Review 72; there is no external review. All of it is strong coupling at a fixed lattice spacing: the measured SU(2) gap sits at beta = 5/2, and the continuum mass gap is OPEN.
+
+### Special periodic models (a separate line, not homogeneous Yang-Mills)
+
+These models put a large coupling on some plaquettes and a tiny one on the rest. They test the block-integration machinery. They do not move the homogeneous record.
+
+| Model | Large coupling | Small coupling | Bound (fixed spacing) | Status |
+|---|---|---|---|---|
+| [Review 75](docs/REVIEW75.md), period 3 | 5/2 on 246 of 486 plaquettes per 3^4 cell | 1/5000 | m >= log(3/2)/3 > 2/15 | integer rows MEASURED_PASS; analysis WRITTEN PROOF, AI-audited, no external review |
 
 ## Exact finite frame and gauge reference (21 November 2026)
 

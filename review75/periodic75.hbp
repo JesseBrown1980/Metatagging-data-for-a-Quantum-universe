@@ -1,0 +1,16 @@
+DISK|beta=5/2|area=9|uniform_deviation_ceil_1e12=8892890413|cap=9/1000
+GEOMETRY|links=324|forest=80|panels=6|layers=96,16,72,8|strong=246|weak=240
+PLANES|order=01,02,03,12,13,23|strong=73,61,57,25,21,9|each_total=81|reflections=16
+STENCIL|types=202|base_occurrences=72|weak_occurrences=68688|weak_slots=19064
+ROW|gamma=1/5000|axis=3|z=1/1|min_floor_1e12=964414963595|max_ceil_1e12=964414963738
+ROW|gamma=1/5000|axis=0|z=3/2|min_floor_1e12=980114565819|max_ceil_1e12=980114565917
+ROW|gamma=1/5000|axis=0|z=2/3|min_floor_1e12=980114565819|max_ceil_1e12=980114565986
+ROW|gamma=1/5000|axis=1|z=3/2|min_floor_1e12=983202261945|max_ceil_1e12=983202262083
+ROW|gamma=1/5000|axis=1|z=2/3|min_floor_1e12=983202261945|max_ceil_1e12=983202262122
+ROW|gamma=1/5000|axis=2|z=3/2|min_floor_1e12=983948529737|max_ceil_1e12=983948529900
+ROW|gamma=1/5000|axis=2|z=2/3|min_floor_1e12=983948529737|max_ceil_1e12=983948529920
+ROW|gamma=1/5000|axis=3|z=3/2|min_floor_1e12=984100014498|max_ceil_1e12=984100014705
+ROW|gamma=1/5000|axis=3|z=2/3|min_floor_1e12=984100014497|max_ceil_1e12=984100014705
+ROW|gamma=1/4000|axis=3|z=1/1|min_floor_1e12=1169918743613|max_ceil_1e12=1169918743808
+ROW|gamma=1/5000|axis=3|z=2/1|min_floor_1e12=1023182475530|max_ceil_1e12=1023182475714
+PASS|positive_vectors=9|controls=2|uniform_beta_5_2=OPEN|continuum=OPEN

@@ -1,0 +1,15 @@
+SLICE|edges=24|faces=24|fresh=14|images=48|copies_per_face=28|windings=12
+FLUX|L=2|negative_faces=96|norm=32|curl_norm=512|BE=2-16beta
+FLUX|L=4|negative_faces=1536|norm=512|curl_norm=8192|BE=2-16beta
+FLUX|L=6|negative_faces=7776|norm=2592|curl_norm=41472|BE=2-16beta
+FLUX|L=8|negative_faces=24576|norm=8192|curl_norm=131072|BE=2-16beta
+RATIO|beta=1/10|lower_floor_1e12=611058208|upper_ceil_1e12=1147931471|elementary_upper_ceil_1e12=1118077931|strict=1
+RATIO|beta=1/5|lower_floor_1e12=2276316894|upper_ceil_1e12=6211036300|elementary_upper_ceil_1e12=6209732872|strict=1
+RATIO|beta=13/40|lower_floor_1e12=5049794208|upper_ceil_1e12=31109467870|elementary_upper_ceil_1e12=103207996801|strict=1
+RATIO|beta=1/3|lower_floor_1e12=5228681905|upper_ceil_1e12=34484351931|elementary_upper_ceil_1e12=131998213169|strict=1
+RATIO|beta=17/50|lower_floor_1e12=5369071267|upper_ceil_1e12=37443282659|elementary_upper_ceil_1e12=161158839277|strict=1
+RATIO|beta=2/5|lower_floor_1e12=6469977358|upper_ceil_1e12=78618858549|elementary_upper_ceil_1e12=1024180108701|strict=1
+RATIO|beta=1/2|lower_floor_1e12=7108404192|upper_ceil_1e12=277710078292|elementary_upper_ceil_1e12=21651175884531|strict=1
+RATIO|beta=11/20|lower_floor_1e12=6527034102|upper_ceil_1e12=532229881214|elementary_upper_ceil_1e12=94340430693406|strict=1
+RATIO|beta=3/5|lower_floor_1e12=5267484858|upper_ceil_1e12=1035617965125|elementary_upper_ceil_1e12=397283593567398|strict=0
+SCOPE|finite_slice=YES|volume_independent_mass_claim=NO|continuum=OPEN
