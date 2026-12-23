@@ -1,0 +1,6 @@
+LOCAL|23-Dec-2026|post-exploration numerical targets|no public preregistration|written proof pending outside review
+PANEL_01|middle_tau_lower_pp_ratio_contrast=1027/10000|junction_tau_lower_pp_ratio_contrast=5187/10000|gamma=5/2
+A|special_centers=2/16|beta=5/2|gamma=1/1600|coarse_z=3/2|row_target=97/100|strong=4096|closed_cubes=192|closed_four_cubes=32
+B|special_centers=4/16|beta=5/2|gamma=1/3500|coarse_z=3/2|row_target=99/100|strong=4256|closed_cubes=384|closed_four_cubes=64
+CONTROLS|all_singletons_uncharged_bound_one|one_tampered_weight|too_small_panel_budget
+SCOPE|special_models=YES|claimed_uniform_beta_5/2=NO|homogeneous_record_change=NO|no_continuum_claim=YES
