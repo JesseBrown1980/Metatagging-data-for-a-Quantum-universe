@@ -1,0 +1,5 @@
+STATES|energy=4|charges:states/sum_sup2|slice=2x2|0:10/84,1:4/16,2:12/80|slice=2x2x2|0:54/492,1:16/64,2:32/288,3:0/0
+CELLS|count=10|cover=[1000/2000,1120/2000]|largest_exp(e2)-1_1e9<=34484397|allowed_1e9=36552116|rounds:rate=835/1000,n=63|PASS
+CELLS|count=10|cover=[1120/2000,1140/2000]|largest_exp(e2)-1_1e9<=41434071|allowed_1e9=41643639|rounds:rate=91/100,n=124|PASS
+POINT|beta=57/100|x_1e9=3734510|y1_1e9=4080397|y2_1e9=613347|y3_1e9=136215|exp(e2)-1_1e9<=40836047
+RESULT|e(2)<=359/10000 for 1/2<=beta<=14/25, e(2)<=408/10000 for 14/25<=beta<=57/100|PASS
