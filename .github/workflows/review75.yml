@@ -1,0 +1,62 @@
+name: Review 75 (special periodic model kept separate from the homogeneous action; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - review75/**
+      - tests/test_review75.py
+      - docs/REVIEW75.md
+      - docs/REVIEW75-REPLAY-TARGETS.md
+      - docs/YM4-ternary75.pdf
+      - .github/workflows/review75.yml
+  push:
+    paths:
+      - review75/**
+      - tests/test_review75.py
+      - docs/REVIEW75.md
+      - docs/REVIEW75-REPLAY-TARGETS.md
+      - docs/YM4-ternary75.pdf
+      - .github/workflows/review75.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review75:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=bbc6bdfcd55bb254d75ac043d62244f5f7a34221
+          T=docs/REVIEW75-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" review75/periodic75.hbp review75/periodic75-weights.hbp \
+            review75/physical75.hbp review75/transfer75.hbp review75/join75.hbp
+          for f in review75/periodic75.py review75/physical75.py review75/transfer75.py review75/join75.py \
+                   review75/replay.sh docs/YM4-ternary75.pdf; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          if git cat-file -e "$PIN:tests/test_review75.py" 2>/dev/null; then exit 1; fi
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float\(|import numpy|import fractions|from fractions|\*\*' review75/*.py
+      - name: Original replay script, with its four negative controls
+        run: |
+          set -euo pipefail
+          sh review75/replay.sh
+      - name: Frozen targets, independent cube count and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review75 -v
