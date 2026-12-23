@@ -1,0 +1,4 @@
+STATES|slice=2x2x2|energy<=5|vacuum=1|E2_one_charge=12|E4_neutral=54|E4_one_charge=48|E4_two_charges=96|odd_energies=0
+CELLS|count=30|cover=(0,1/2]|largest_exp(e2)-1_1e9<=36370006|allowed_1e9=36552116|PASS
+POINT|beta=1/2|x_1e9=1751536|y1_1e9=4535035|y2_1e9=2596695|y3_1e9=39746|exp(e2)-1_1e9<=35729378
+RESULT|e(2)<=359/10000 for 0<beta<=1/2|PASS
