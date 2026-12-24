@@ -1,5 +1,14 @@
 # Review 97 — What the landing step costs, exactly, and where it lands
 
+> **CORRECTED BY [REVIEW 99](REVIEW99.md), 24 December 2026.** Sections 5 and 6 below measure the coarse
+> action by score matching, which determines an action only up to an additive constant on each torus. The
+> box number is built out of exactly those constants, so what those sections measure is the box number of
+> the **fitted model**, not of the four-dimensional theory. **The reading that the right-hand side of
+> Theorem D lands below the threshold at β = 2.20 and β = 2.30, and fails at β = 2.40, is withdrawn.**
+> Theorem E of sections 1 to 4 is proved and is untouched; and by Corollary F1 of Review 99 every number in
+> the loss column below stands, the shift cancelling in the difference. The tables are left as they were:
+> they are the raw numbers, which are not in question.
+
 **Status of each claim.** Theorem E and its three corollaries are **proved**. The identity in section 1 is
 **proved** and was stated as a remark in Review 94. The bound on the reference term in section 3 is
 **proved**, by a program already in the repository (Review 82). Everything in sections 5 and 6 is
