@@ -1,5 +1,13 @@
 # Review 99 — What a fitted coarse action can and cannot tell you
 
+> **PARTLY CORRECTED BY [REVIEW 100](REVIEW100.md), 24 December 2026.** Theorem F below is a true statement
+> about an arbitrary rescaling, but **Corollary F2 — that the box number is not identified — is withdrawn**.
+> The fitted weight of Review 97 is a local weight with no constant term, and a constant added to a local
+> action is proportional to the volume, hence to the torus height, so it cancels from the box number. By
+> Theorem G of Review 100 the procedure returns the box number of the fitted model **exactly**. The landing
+> reading of Review 97 stays withdrawn, now because nothing bounds the model's box-number error. Theorem F,
+> Corollary F1 and section 4 of this note stand.
+
 **This note corrects Review 97.** Sections 5 and 6 of that note drew a reading from the blocking
 measurement — that the right-hand side of Theorem D lands below the threshold at two lattice spacings —
 which does not follow from the data it was drawn from. That reading is **withdrawn** here. Theorem E of
