@@ -1,0 +1,73 @@
+name: Reviews 89 and 90 (conditional bridge; gap for beta up to 33/50, proof candidate; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - review82/*.py
+      - review85/*.py
+      - review88/*.py
+      - review89/**
+      - review90/**
+      - tests/test_review90.py
+      - docs/REVIEW89.md
+      - docs/REVIEW90.md
+      - docs/REVIEW90-REPLAY-TARGETS.md
+      - .github/workflows/review90.yml
+  push:
+    paths:
+      - review82/*.py
+      - review85/*.py
+      - review88/*.py
+      - review89/**
+      - review90/**
+      - tests/test_review90.py
+      - docs/REVIEW89.md
+      - docs/REVIEW90.md
+      - docs/REVIEW90-REPLAY-TARGETS.md
+      - .github/workflows/review90.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review90:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=73886f3f18c5588adf4439f7752adeb5c5e0baae
+          T=docs/REVIEW90-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" review89/bridge89.hbp review90/reach90.hbp review90/recon90.hbp review90/surfaces90.hbp
+          for f in review89/bridge89.py review90/reach90.py review90/recon90.py review90/surfaces90.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/test_review90.py docs/REVIEW89.md docs/REVIEW90.md; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then exit 1; fi
+          done
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float|import (numpy|scipy|fractions|decimal|math|mpmath)|from (fractions|decimal|math)|[0-9]\.[0-9]|[^/]/[^/]' <(python3 -B - <<'PY'
+          import io, pathlib, tokenize
+          for p in sorted([*pathlib.Path('review89').glob('*.py'), *pathlib.Path('review90').glob('*.py')]):
+              for t in tokenize.generate_tokens(io.StringIO(p.read_text()).readline):
+                  if t.type not in (tokenize.COMMENT, tokenize.STRING):
+                      print(t.string, end=' ')
+          PY
+          )
+      - name: Replay, frozen targets, exact models and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review90 -v

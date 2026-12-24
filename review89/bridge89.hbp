@@ -1,0 +1,5 @@
+CONSTANTS|tau=29/25|seed_radius<=2042/100000|log(1/r0)_1e6>=3891240|mass_times_s_1e6>=228082|claimed=1/5|PASS
+ROUNDS|s=10|n=10..60|smallest_mass_times_s_1e6>=1142667|claimed=200000|PASS
+ROUNDS|s=16|n=16..64|smallest_mass_times_s_1e6>=1424844|claimed=200000|PASS
+ROUNDS|s=25|n=25..75|smallest_mass_times_s_1e6>=1698645|claimed=200000|PASS
+RESULT|IF e(s)<=1/25 with s>=10 THEN gap >= 1/(5s) on every slice (2n)^3, n>=s|HYPOTHESIS_AT_SMALL_SPACING=OPEN|PASS

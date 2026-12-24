@@ -153,7 +153,7 @@ So the true box number is 0.000 ± 0.002, far below the proved bound. The loss i
 ## 7. Earlier work
 
 - The one-box criterion is not new; the references are in Review 82.
-- Outside claims, not replayed here: Rajabu, gap above 0.23 for β ≤ 0.46; Kang, gap above 5.27·10⁻⁵ for β ≤ 0.56. We have not found a claim above 0.56. "Not found" is weaker than "new".
+- Outside claims, not replayed here: Rajabu, gap above 0.23 for β ≤ 0.46; Kang, gap above 5.27·10⁻⁵ for β ≤ 0.56. **Corrected later the same day:** this note first said that no claim above 0.56 had been found. There are such claims: 0.67 to 0.79 (Stapleton, not supported as it stands) and 0.711 for another boundary condition. See [Review 90, section 6](REVIEW90.md).
 
 ## 8. What limits the range
 

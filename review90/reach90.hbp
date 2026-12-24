@@ -1,0 +1,13 @@
+CELL|beta=[2048/3200,2060/3200]|free4222-1_1e6>=7391|free4422-1_1e6>=15292|before=3874|upper-1_1e6<=45552|lower-1_1e6>=57385|exp(e2)-1_1e6<=33851|PASS
+CELL|beta=[2060/3200,2069/3200]|free4222-1_1e6>=7648|free4422-1_1e6>=15831|before=4011|upper-1_1e6<=46985|lower-1_1e6>=60213|exp(e2)-1_1e6<=33921|PASS
+CELL|beta=[2069/3200,2075/3200]|free4222-1_1e6>=7848|free4422-1_1e6>=16251|before=4118|upper-1_1e6<=47885|lower-1_1e6>=62617|exp(e2)-1_1e6<=33357|PASS
+CELL|beta=[2075/3200,2080/3200]|free4222-1_1e6>=7981|free4422-1_1e6>=16529|before=4189|upper-1_1e6<=48773|lower-1_1e6>=63972|exp(e2)-1_1e6<=33791|PASS
+BOX|beta in [2048/3200,2080/3200]|e(2)<=359/10000
+GAP|e(2)<=359/10000|lambda1/lambda0<=835/1000 on every cubic slice of side 2n, n>=2|single_steps_to_n=63
+CELL|beta=[2080/3200,2092/3200]|free4222-1_1e6>=8064|free4422-1_1e6>=16714|before=4239|upper-1_1e6<=51869|lower-1_1e6>=62823|exp(e2)-1_1e6<=41027|PASS
+CELL|beta=[2092/3200,2101/3200]|free4222-1_1e6>=8340|free4422-1_1e6>=17293|before=4387|upper-1_1e6<=53545|lower-1_1e6>=65883|exp(e2)-1_1e6<=41349|PASS
+CELL|beta=[2101/3200,2107/3200]|free4222-1_1e6>=8555|free4422-1_1e6>=17744|before=4501|upper-1_1e6<=54590|lower-1_1e6>=68485|exp(e2)-1_1e6<=40874|PASS
+CELL|beta=[2107/3200,2112/3200]|free4222-1_1e6>=8697|free4422-1_1e6>=18042|before=4578|upper-1_1e6<=55640|lower-1_1e6>=69949|exp(e2)-1_1e6<=41522|PASS
+BOX|beta in [2080/3200,2112/3200]|e(2)<=408/10000
+GAP|e(2)<=408/10000|lambda1/lambda0<=91/100 on every cubic slice of side 2n, n>=2|single_steps_to_n=124
+RESULT|SU(2), d=4, 16/25<=beta<=33/50|PASS
