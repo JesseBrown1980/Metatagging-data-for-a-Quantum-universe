@@ -1,0 +1,7 @@
+R98_L1 law=M5_TRACE_CONVEXITY|was=CHECKED_ON_INSTANCES|now=PROVED|evidence=SUM_OF_SQUARES_IDENTITY|first_exponent=EVEN_ONLY|positive_semidefiniteness_of_T=NOT_NEEDED|instances=1000|violations=0|json=0
+R98_L2 law=M3_POWER_SUMS|was=CHECKED_ON_INSTANCES|now=CERTIFIED_PER_INSTANCE|evidence=INTEGER_POSITIVE_SEMIDEFINITE_DECOMPOSITION|instances=200|chain_steps=600|violations=0|json=0
+R98_L3 law=M4_HOLDER|was=CHECKED_ON_INSTANCES|now=CERTIFIED|evidence=TANGENT_LINE_POSITIVE_COEFFICIENT_IDENTITY|exponents=3,5,7,9,11|smallest_coefficient=1|instances=400|violations=0|json=0
+R98_TOOL name=INTEGER_POSITIVE_SEMIDEFINITE_DECOMPOSITION|statement=N_TIMES_P_IS_A_POSITIVE_COMBINATION_OF_RANK_ONE_INTEGER_PIECES|used_by=L2|division=NONE|solver=NONE|json=0
+R98_CONTROLS rejected=7/7
+R98_SCOPE integer_only=YES|division=NONE|solver=NONE|floating_point=NONE|three_laws_of_R96_closed=M3,M4,M5|M5_even_first_exponent_only=YES|not_covered=R89_THEOREM_B_AS_A_WHOLE,R85,R88,R90,R91,R93_ESTIMATES,R94_THEOREM_D,R97_MEASUREMENT
+R98_SCOPE no_status_change=YES|checked_endpoint=17/50_UNCHANGED|continuum_mass_gap=OPEN
