@@ -122,6 +122,32 @@ Two checks on the truncated basis.
   error, and the reweighting keeps an effective sample size of 97 496 out of 100 000 — which is itself a
   statement that `Δ` is small.
 
+### The same blocking at other lattice spacings
+
+*Measured after the targets of this repository were frozen. These five rows are frozen instead in `docs/certificate-atlas/TARGETS-YM4-R97-20261224.md` of the four-dimensional repository, together with the rest of Review 97.*
+
+The blocking above was repeated at `β = 2.20` and `β = 2.40`, which move the physical size of the box without
+changing the number of blocking steps: the coarse spacing is four fine spacings in every case, so a larger `β`
+is a smaller box.
+
+| fine coupling | smearing | coarse coupling γ | Jensen term | exact term |
+|---|---|---|---|---|
+| 2.20 | α = 0.1 | 0.0094 ± 0.0017 | 0.0063 ± 0.0031 | −0.0002 ± 0.0008 |
+| 2.20 | α = 0.15 | 0.0153 ± 0.0016 | 0.0053 ± 0.0031 | −0.0003 ± 0.0008 |
+| 2.30 | α = 0.1 | 0.0407 ± 0.0018 | 0.0142 ± 0.0051 | 0.0015 ± 0.0013 |
+| 2.40 | α = 0.1 | 0.0934 ± 0.0020 | 0.1411 ± 0.0238 | 0.0002 ± 0.0028 |
+| 2.40 | α = 0.15 | 0.1284 ± 0.0020 | 0.3082 ± 0.0345 | −0.0054 ± 0.0045 |
+
+Two things to read off. First, the route lands at `β = 2.20` and `β = 2.30` and **fails at `β = 2.40`**, where
+the Jensen term is three and a half times the threshold. Second, the exact term is consistent with zero at
+`β = 2.40` as well, so what fails there is the reference, not the physics: the true box number is still far
+below the threshold at that size, and Theorem D can no longer see it.
+
+Third, and against the simplest guess: the Jensen term is **not** a function of the coarse coupling alone. At
+`β = 2.30` a coarse coupling of 0.0803 costs 0.0370, while at `β = 2.40` a coarse coupling of 0.0934 — only
+16 per cent larger — costs 0.1411. The quality of the reference depends on the blocking and on the fine
+coupling, not only on the number the fit returns.
+
 ## 6. What the measured numbers say about the box
 
 The box being tested has a temporal extent of 8 fine spacings and a spatial extent of 16. Earlier
@@ -137,11 +163,15 @@ property of the blocking chosen there, not of the method. That run used a strong
 coarse coupling near 0.45 to 0.63. Theorem E says the loss is the four‑slice mean gap, and the table shows
 that gap growing steeply with the coarse coupling; section 3 says the reference term is free below `γ = 1/4`.
 Moving to a weakly smeared blocking puts the whole budget where the gap is small, and at `β = 2.30` the
-right‑hand side of Theorem D comes out at about a third of the threshold.
+right‑hand side of Theorem D comes out at about a third of the threshold. The route is not uniformly
+available, though: with the same blocking it already fails at `β = 2.40`.
 
 **Not established.** The hypothesis of Theorem B of Review 89 is the box inequality at one physical size for
 **all** small spacings. One spacing is not all spacings, and holding the physical size fixed as the spacing
-falls means adding blocking steps, which this measurement does not do. Nothing here is proved: the table is
+falls means adding blocking steps, which this measurement does not do: the three fine couplings here keep the
+number of steps fixed, so they test three different box sizes rather than one box size at three spacings.
+That the route already fails at `β = 2.40` with this blocking is the clearest sign that the step which has
+to be made uniform has not been made at all. Nothing here is proved: the table is
 floating point, the operator basis is finite, and the fit is statistical. The open problem has moved, not
 closed — from the size of the Jensen loss to uniformity in the lattice spacing at fixed physical size, which
 is the hard part of any renormalisation‑group proof and is untouched.
