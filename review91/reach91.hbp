@@ -1,0 +1,20 @@
+CELL|beta=[4160/6400,4178/6400]|x_1e9<=5287314|before=5837228|upper-1_1e6<=45510|lower-1_1e6>=63707|exp(e2)-1_1e6<=27624|PASS
+CELL|beta=[4178/6400,4200/6400]|x_1e9<=5526007|before=6087342|upper-1_1e6<=47889|lower-1_1e6>=64730|exp(e2)-1_1e6<=31315|PASS
+CELL|beta=[4200/6400,4226/6400]|x_1e9<=5815079|before=6397488|upper-1_1e6<=50827|lower-1_1e6>=66121|exp(e2)-1_1e6<=35752|PASS
+CELL|beta=[4226/6400,4248/6400]|x_1e9<=5989808|before=6645662|upper-1_1e6<=52537|lower-1_1e6>=69195|exp(e2)-1_1e6<=36137|PASS
+CELL|beta=[4248/6400,4266/6400]|x_1e9<=6128702|before=6853444|upper-1_1e6<=53897|lower-1_1e6>=71990|exp(e2)-1_1e6<=36108|PASS
+CELL|beta=[4266/6400,4281/6400]|x_1e9<=6251127|before=7033401|upper-1_1e6<=55114|lower-1_1e6>=74298|exp(e2)-1_1e6<=36272|PASS
+CELL|beta=[4281/6400,4293/6400]|x_1e9<=6343738|before=7178326|upper-1_1e6<=56030|lower-1_1e6>=76354|exp(e2)-1_1e6<=36089|PASS
+CELL|beta=[4293/6400,4303/6400]|x_1e9<=6428275|before=7303900|upper-1_1e6<=56884|lower-1_1e6>=77963|exp(e2)-1_1e6<=36216|PASS
+CELL|beta=[4303/6400,4311/6400]|x_1e9<=6491789|before=7404157|upper-1_1e6<=57520|lower-1_1e6>=79384|exp(e2)-1_1e6<=36099|PASS
+CELL|beta=[4311/6400,4318/6400]|x_1e9<=6557532|before=7496818|upper-1_1e6<=58201|lower-1_1e6>=80428|exp(e2)-1_1e6<=36431|PASS
+CELL|beta=[4318/6400,4320/6400]|x_1e9<=6515874|before=7500064|upper-1_1e6<=57670|lower-1_1e6>=82093|exp(e2)-1_1e6<=33798|PASS
+BOX|beta in [4160/6400,4320/6400]|e(2)<=359/10000
+GAP|e(2)<=359/10000|lambda1/lambda0<=835/1000 on every cubic slice of side 2n, n>=2|single_steps_to_n=63
+CELL|beta=[4320/6400,4332/6400]|x_1e9<=6783358|before=7722826|upper-1_1e6<=60731|lower-1_1e6>=80509|exp(e2)-1_1e6<=41314|PASS
+CELL|beta=[4332/6400,4342/6400]|x_1e9<=6875144|before=7859519|upper-1_1e6<=61698|lower-1_1e6>=82193|exp(e2)-1_1e6<=41590|PASS
+CELL|beta=[4342/6400,4350/6400]|x_1e9<=6944203|before=7968584|upper-1_1e6<=62421|lower-1_1e6>=83681|exp(e2)-1_1e6<=41577|PASS
+CELL|beta=[4350/6400,4352/6400]|x_1e9<=6886540|before=7965335|upper-1_1e6<=61667|lower-1_1e6>=85713|exp(e2)-1_1e6<=38154|PASS
+BOX|beta in [4320/6400,4352/6400]|e(2)<=408/10000
+GAP|e(2)<=408/10000|lambda1/lambda0<=91/100 on every cubic slice of side 2n, n>=2|single_steps_to_n=124
+RESULT|SU(2), d=4, 13/20<=beta<=17/25|PASS

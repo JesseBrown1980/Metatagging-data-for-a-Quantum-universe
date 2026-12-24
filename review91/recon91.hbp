@@ -1,0 +1,5 @@
+SLICES|open_directions=0,1,2,3|states=54,36,20,6|plaquettes=24,16,10,6|links=24,20,16,12|sup=492,328,172,24|found_by=ENUMERATION
+CELLS|count=11|cover=[5200/8000,5400/8000]|largest_exp(e2)-1_1e9<=36227491|allowed_1e9=36552116|rounds:rate=835/1000,n=63|PASS
+CELLS|count=4|cover=[5400/8000,5440/8000]|largest_exp(e2)-1_1e9<=40701468|allowed_1e9=41643639|rounds:rate=91/100,n=124|PASS
+POINT|beta=17/25|x_1e9<=6859235|before=7954231|remainders_1e9<=737203,144367,39370,7981|exp(e2)-1_1e9<=36897207
+RESULT|e(2)<=359/10000 for 13/20<=beta<=27/40, e(2)<=408/10000 for 27/40<=beta<=17/25|PASS
