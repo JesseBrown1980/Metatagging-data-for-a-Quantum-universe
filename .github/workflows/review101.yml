@@ -1,0 +1,63 @@
+name: Review 101 (error bound; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - review101/**
+      - tests/test_review101.py
+      - docs/REVIEW101.md
+      - docs/REVIEW101-REPLAY-TARGETS.md
+      - .github/workflows/review101.yml
+  push:
+    paths:
+      - review101/**
+      - tests/test_review101.py
+      - docs/REVIEW101.md
+      - docs/REVIEW101-REPLAY-TARGETS.md
+      - .github/workflows/review101.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review101:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=6d02b9f8c904cd9ea8ee4f6009d3ed733d72d013
+          T=docs/REVIEW101-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" review101/bound101.hbp
+          for f in review101/bound101.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/test_review101.py docs/REVIEW101.md; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then exit 1; fi
+          done
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float|import (numpy|scipy|fractions|decimal|math|mpmath)|from (fractions|decimal|math)|[0-9]\.[0-9]|[^/]/[^/]' <(python3 -B - <<'PY'
+          import io, pathlib, tokenize
+          for p in sorted(pathlib.Path('review101').glob('*.py')):
+              for t in tokenize.generate_tokens(io.StringIO(p.read_text()).readline):
+                  if t.type not in (tokenize.COMMENT, tokenize.STRING):
+                      print(t.string, end=' ')
+          PY
+          )
+      - name: Replay, frozen targets, exact model and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review101 -v
