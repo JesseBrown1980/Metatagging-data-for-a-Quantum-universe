@@ -1,0 +1,10 @@
+R96_M1_GRAM|law=EVERY_GRAM_MATRIX_IS_POSITIVE_SEMIDEFINITE|used_in=R93_LEMMA_E,R88_MATRIX_ELEMENTS|evidence=CERTIFIED_PER_INSTANCE_BY_SYLVESTER|sizes=2,3,4,5|instances=240|smallest_determinant=285|violations=0|json=0
+R96_M1B_BESSEL|law=SUM_OF_SQUARED_PROJECTIONS_LE_SQUARED_NORM|used_in=R93_LEMMA_E|evidence=CERTIFIED_PER_INSTANCE|denominators=CLEARED|orthogonality=EXACT|instances=180|equalities=1|violations=0|json=0
+R96_M2_TRACE_CAUCHY_SCHWARZ|law=Tr(XY)^2_LE_Tr(X^2)Tr(Y^2)|used_in=R89_THEOREM_B_TERM_IV|evidence=CERTIFIED_PER_INSTANCE_BY_A_2x2_GRAM_DETERMINANT|instances=240|violations=0|json=0
+R96_M3_POWER_SUMS|law=Tr(T^(sq))_LE_(Tr_T^s)^q_FOR_T_PSD|used_in=R82_LEMMA2_P_NORMS_DECREASE|evidence=CHECKED_ON_INSTANCES|instances=1440|violations=0|json=0
+R96_M4_HOLDER|law=(sum_x^2q)(sum_x)^(2q-2)_GE_(sum_x^2)^(2q-1)|used_in=R82_LEMMA2|evidence=CHECKED_ON_INSTANCES|instances=714|violations=0|json=0
+R96_M5_TRACE_CONVEXITY|law=Tr(C_T^p_C_T^p)_LE_Tr(C_T^g_C_T^(2p-g))|used_in=R89_THEOREM_B_TERM_IV|evidence=CHECKED_ON_INSTANCES|core=AM_GM_CERTIFIED|instances=1350|violations=0|json=0
+R96_CORE|identity=u^2+v^2-2uv-(u-v)^2=0|consequence=2uv_LE_u^2+v^2|used_in=R93_LEMMA_E,R96_M5|evidence=CERTIFIED_POLYNOMIAL_IDENTITY|instances=500|violations=0|json=0
+R96_CONTROLS|identity_gram_positive=ACCEPTED|indefinite_rejected=REJECTED|semidefinite_not_definite=REJECTED|perturbed_gram=REJECTED|reversed_power_sum=REJECTED|am_gm_direction=REJECTED|rejected=6/6|json=0
+R96_METHOD|integer_only=YES|division=NONE|solver=NONE|library=STANDARD_ONLY|positivity_test=SYLVESTER_WITH_BAREISS_DETERMINANTS|method_from=JesseBrown1980/The-matrix-law-essentials|audited_by=python/audit/integer_only_audit.py|json=0
+R96_SCOPE|covers=THE_MATRIX_STEPS_AROUND_THE_LEMMAS|certified=M1,M1B,M2,CORE|checked_on_instances=M3,M4,M5|not_covered=R89_THEOREM_B_AS_A_WHOLE,R85,R88,R90,R91,R93_ESTIMATES,R94_THEOREM_D|instances_are_not_a_proof=YES|second_reviewer=NONE|continuum_mass_gap=OPEN|json=0
