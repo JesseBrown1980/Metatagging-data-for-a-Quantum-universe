@@ -1,0 +1,3 @@
+COUNTS|dimension=4|through_one_plaquette|c(6)=4|c(10)=60|c(12)=320|cubes_sharing_a_link_with_a_cube=79
+SU2|A=area_10,weight=4*u^10|B=area_6,weight=4*u^6|common_plaquettes=0|product=16*u^16|true=32*u^16|PRODUCT_RULE_FAILS
+RESULT|surfaces without a common plaquette do not multiply|PASS
