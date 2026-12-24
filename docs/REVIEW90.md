@@ -111,6 +111,7 @@ The test takes about three minutes: normal and `-O` outputs, the frozen values, 
 
 ## 9. Review status
 
-- Written by an AI (Claude) and checked by the same AI. **No second reviewer, no owner read and no external review of Review 90 are recorded.** It builds on Review 88, which has no second reviewer either. Reviews 82 and 85 were re-derived by a second AI reviewer.
+- Written by an AI (Claude) and checked by the same AI. **No second AI reviewer, no owner read and no documented external review of Review 90 are recorded.** It builds on Review 88, which has no second AI reviewer either. Reviews 82 and 85 were re-derived by a second AI reviewer.
+- **Reading reported by the owner (23 December 2026):** a friend, whom the owner describes as an expert, read Reviews 88, 89 and 90 and found them in order. No name, no field and no written comments were given, so this is recorded as reported and not as an external review.
 - Where a reader should push: in step 3 of Lemma C, the positivity of the neutral sector and the bound of the charged ones; in step 4, the 15 patterns.
 - **The continuum mass gap is OPEN, and this result does not bear on it.**
