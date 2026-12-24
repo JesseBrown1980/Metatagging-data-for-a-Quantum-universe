@@ -1,0 +1,7 @@
+R95_R82_LEMMA1|statement=(1+b)^2(1+a^2)-(1+a)^2(1+b^2)=2(b-a)(1-ab)|check=POLYNOMIAL_IDENTITY_OVER_Z|monomials=4|difference=0|consequence=G_INCREASING_ON_[0,1]_HENCE_R_LE_r|json=0
+R95_R82_LEMMA3|statement=2rho^2(1+my^2)-2my^2(1+rho^2)=2(rho^2-my^2)|check=POLYNOMIAL_IDENTITY_OVER_Z|with=m=1+k,rho=my+s|expansion=my^2k+2mys+s^2|negative_coefficients=0|json=0
+R95_R89_LEMMA4|statement=H(r)<=29/25_for_0<r<=3/100|inputs=log(1+r)<=r-r^2/2+r^3/3,r_log(1/r)<=1053/10000|check=BERNSTEIN_ON_[0,1]^2|degrees=5,1|smallest_coefficient=1452940350|negative=0|json=0
+R95_R82_LEMMA2|statement=q*16^(q-1)>=1+377(q-1)/100_for_1<=q<=2|input=16^v>=1+Lv+L^2v^2/2,L=log16>27725/10000|check=BERNSTEIN_ON_[0,1]|degree=3|smallest_coefficient=500000|negative=0|json=0
+R95_R89_THEOREM_A|statement=sum_k>=s_1/k^2<=1/(s-1/2)|from=1/k^2<=1/(k-1/2)-1/(k+1/2)=1/(k^2-1/4)|check=POLYNOMIAL_IDENTITY_OVER_Z|difference=0|json=0
+R95_CONTROLS|identity_plus_one_term=REJECTED|expansion_minus_y=REJECTED|constant_too_large=REJECTED|interval_too_wide=REJECTED|margin_removed=REJECTED|slope_too_large=REJECTED|log16_too_weak=REJECTED|telescoping_plus_one=REJECTED|rejected=8/8|json=0
+R95_SCOPE|certificates=INTEGER_ARITHMETIC_ONLY|solver=NONE|covers=R82_LEMMA1,R82_LEMMA2,R82_LEMMA3,R89_LEMMA4,R89_THEOREM_A_SUM|not_covered=FULL_THEOREM_A,R85,R88,R90,R91,R93_LEMMAS,R94_THEOREM_D|second_reviewer=NONE|continuum_mass_gap=OPEN|json=0
