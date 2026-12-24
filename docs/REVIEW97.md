@@ -3,7 +3,8 @@
 > **CORRECTED BY [REVIEW 99](REVIEW99.md), 24 December 2026.** Sections 5 and 6 below measure the coarse
 > action by score matching, which determines an action only up to an additive constant on each torus. The
 > box number is built out of exactly those constants, so what those sections measure is the box number of
-> the **fitted model**, not of the four-dimensional theory. **The reading that the right-hand side of
+> the **fitted model**, not of the four-dimensional theory — exactly so, by Theorem G of
+> [Review 100](REVIEW100.md), which also withdraws part of Review 99's reasoning. **The reading that the right-hand side of
 > Theorem D lands below the threshold at β = 2.20 and β = 2.30, and fails at β = 2.40, is withdrawn.**
 > Theorem E of sections 1 to 4 is proved and is untouched; and by Corollary F1 of Review 99 every number in
 > the loss column below stands, the shift cancelling in the difference. The tables are left as they were:
