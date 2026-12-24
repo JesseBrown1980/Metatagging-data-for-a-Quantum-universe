@@ -1,0 +1,6 @@
+ENERGY6|states=3364|agree_with=recon82|neutral=bridge:48/48,line+loop:96/1536,ones:128/512,theta:96/1152|open1=bridge:24/24,line+loop:48/768,ones:64/256,theta:48/576|open2=bridge:8/8,line+loop:16/256,ones:32/128,theta:16/192|open3=ones:16/64
+ENERGY6|one_charge=2211:44/1584,33:4/64,ones:276/5376,theta:64/768|two_charges=bridge:16/16,ones:224/2048,theta:32/384|three_charges=ones:288/6144
+CELLS|count=29|cover=[13600/20000,14600/20000]|largest_exp(e2)-1_1e9<=36483709|allowed_1e9=36552116|rounds:rate=835/1000,n=63|PASS
+CELLS|count=17|cover=[14600/20000,14750/20000]|largest_exp(e2)-1_1e9<=41490123|allowed_1e9=41643639|rounds:rate=91/100,n=124|PASS
+POINT|beta=59/80|x,y1,y2,y3_1e9<=10065839,6255214,1956660,308722|remainders_1e9<=464094,146017,46436,12815|unit_1e9<=1571555663|exp(e2)-1_1e9<=40470393
+RESULT|e(2)<=359/10000 for 17/25<=beta<=73/100, e(2)<=408/10000 for 73/100<=beta<=59/80|PASS
