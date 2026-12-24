@@ -1,0 +1,5 @@
+R94_LEMMA1|model=ISING_RING|fine_sites=T*b,b=1,2,3|coarse_sites=T=2,4|bond_weights=4|kernels=4|cases=96|blocking_keeps_the_partition_function=EXACT|violations=0|json=0
+R94_JENSEN|step=log<exp_Delta>_ge_<Delta>|weights=REFERENCE_MEASURE|cases=192|exact_integer_comparison=YES|violations=0|equalities=2|strict=190|json=0
+R94_EXACT_FORM|statement=exp_e(2b)=exp_e_gamma(2)*<exp_D2>^2/<exp_D4>|cases=144|holds=IDENTITY_NOT_INEQUALITY|proves_nothing_by_itself=YES|work_remains_in=BOUNDING_<exp_D2>^2/<exp_D4>|json=0
+R94_CONTROLS|wrong_kernel_normalisation=REJECTED|missing_kernel_factor=REJECTED|wrong_ring_length=REJECTED|kernel_not_nonnegative=REJECTED|reversed_jensen=REJECTED|wrong_box_size=REJECTED|rejected=6/6|json=0
+R94_SCOPE|class=CONDITIONAL_NOTE|model=ISING_RING_ONLY|group=NONE|says_nothing_about_SU2=YES|hypothesis_H(l)=OPEN|continuum_mass_gap=OPEN|json=0
