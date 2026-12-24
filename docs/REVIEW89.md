@@ -120,14 +120,53 @@ So H(ℓ) asks for nothing beyond what a confining theory should do. It is the s
 
 ## 6. Relation to outside work (read in part, not checked)
 
-- **Existence.** The Yang–Mills group's assessment of OpenAI's Lean construction (10 November 2026) accepts a Wightman theory as scaling limit of Wilson theory for every simple compact group, and says that uniqueness and the mass gap are not proved. A public outline gives the order of limits: spacing to zero at fixed volume along the whole sequence, then volume to infinity along a subsequence. This is the order in Theorem B. **Still to check** in the source: symmetric tori, reflection and transfer operator as used here, and the class of test functions. I could not open the source itself.
+- **Existence.** The Yang–Mills group's assessment of OpenAI's Lean construction (10 November 2026) accepts a Wightman theory as scaling limit of Wilson theory for every simple compact group, and says that uniqueness and the mass gap are not proved. A public outline gives the order of limits: spacing to zero at fixed volume along the whole sequence, then volume to infinity along a subsequence. This is the order in Theorem B. The source was read on 24 December 2026; section 8 gives the match.
 - **The same kind of reduction** is claimed in preprint 202611.1282 (one inequality between two finite tori at one physical scale; version 2 has a Theorem F with a bound on many tori), in arXiv 2612.30552 (persistence of a gap at fixed physical scale; abstract read only) and in Zenodo 23963469 (one-cube condition). The first two say that the uniform estimate at small spacing is open. These must be cited; we claim no priority.
 
 ## 7. What remains for the mass gap
 
 1. **H(ℓ) for one ℓ and all small spacings.** Open. Rough estimate from known SU(2) glueball and string data: ℓ ≈ 1.8/√σ ≈ 0.8 fm, so a box of about 0.8 × (1.6 fm)³. At β = 2.5 this is s ≈ 10, and s grows without bound as the spacing shrinks.
 2. The range of the proof candidates, β ≤ 33/50 from s = 2 (Review 90), is at fixed coarse spacing. Pushing β up step by step, however far, never reaches H(ℓ) by itself. The missing step is control of e(s) through a renormalisation-group map: from small spacing down to an effective theory on a box with few sites, with error bounds good enough for 1/25.
-3. The match between Theorem B and the existence proof (section 6).
+3. An independent check of the match with the existence proof (section 8).
+
+## 8. The match with the existence proof (Review 92, added 24 December 2026)
+
+Source read: `yang-mills-group/OpenAI-YM-20261028` at `3456e5e` (`PublicWilson.lean`, `ChallengeSpec.lean`, `Construction.lean`, `YM/Source/Construction.lean`, `YM/Extraction/Pairs.lean`, `YM/Extraction/Banks.lean`, `YM/Lattice/Scale.lean`). **Read, not compiled and not reviewed here.** That the construction is correct is the assessment of the Yang–Mills group, not ours.
+
+| Theorem B needs | In the construction | Where |
+|---|---|---|
+| Wilson weight, SU(2) | exp(−βΣ(1 − Re tr U_p/n)); for the defining representation n = 2, so β is the β used here | `wilsonEnergy`, `wilsonLaw`, `ConcreteSU2` |
+| Symmetric periodic tori | sites (ℤ/l)⁴ with l = period·denominator | `Site`, `finiteMoment` |
+| Even sides | the period is divisible by 4 | `Schedule.period_four` |
+| Spacing first, then volume | full mesh limit at each fixed period, then the periods along a refined sequence | `Converges` |
+| Boxes of one physical size at all spacings | the spacing is 1/d_N, and d_N divides d_{N+1} | `Schedule.denominator` |
+| Gauge-invariant local observables, separated points | continuous invariant insertions with a fixed finite stencil; test functions supported away from coincident points | `WilsonRegularity`, `SeparatedTest` |
+| The mirror image θA is again an observable | exact on the lattice: the reflected token at the reflected site is the complex conjugate of the token on the reflected field | `reflectedK` |
+
+The last line is part of the detailed construction. The short public theorem does not state it.
+
+**Two features need care.**
+
+- *The coupling β(N,p) depends on the volume p as well as on the spacing.* So the hypothesis has to be asked along the whole family.
+- *The limit is an average over phases.* The unselected limit S is ∫S^χdν(χ), where ν has full support and S^χ depends continuously on χ. The Wightman theory is built for one selected phase.
+
+**Hypothesis H′(ℓ).** ℓ > 0 is a multiple of some 1/d_M. For all large p, and then for all large N, the box number at coupling β(N,p) with s = ℓ·d_N is at most 1/25.
+
+**Theorem C (conditional).** Take the family of the detailed construction theorem for SU(2) in the defining representation, and assume H′(ℓ). Then for every volume sequence and refinement in that theorem
+
+1. all phases coincide: S^χ = S for every χ;
+2. the Hamiltonian of the constructed Wightman theory has no spectrum in (0, 1/(5ℓ)).
+
+*Proof.*
+
+- *The inequality for S.* Let A be a finite sum of smeared products of insertions with ordered times inside a slab, away from its ends. For fixed p and N the proof of Theorem B applies on the torus with side p-period·d_N. Theorem A covers its slice as soon as the period is at least 2ℓ. Every correlation used there, ⟨θA·τ_tA⟩, ⟨A⟩, ⟨A·θ_wA⟩ and the one with four insertions, is a smeared moment with a separated test function, because θA is again an observable. Take t to be a multiple of some 1/d_M; then it is a whole number of lattice steps for all large N. So all these numbers converge as N → ∞, and then along the volumes. This gives, for such t and by continuity for all t ≥ 0,
+
+ S(θA·τ_tA) − |S(A)|² ≤ e^{−t/(5ℓ)}(S(θA·A) − |S(A)|²).
+
+- *One phase.* Each S^χ comes from a Wightman theory. So S^χ(θA·τ_tA) ≥ |S^χ(A)|² for every t, because e^{−tH} ≥ 0 applied to A − S^χ(A). Integrate over χ: ∫|S^χ(A)|²dν ≤ S(θA·τ_tA). For t → ∞ the right side tends to |S(A)|² = |∫S^χ(A)dν|². So S^χ(A) does not depend on χ, first almost everywhere, then everywhere by continuity and full support. Translations and permutations carry this to all separated points.
+- *The gap.* The selected theory therefore has the correlations S. Its vectors at ordered imaginary times are dense, and the inequality is the one of Theorem B. ∎
+
+**What this means.** If the existence proof and the proofs in this note are correct, one inequality between partition functions, H′(ℓ) for one ℓ, is what is missing for the SU(2) mass gap in that theory. **It is OPEN, and it is the hard part.** The logic is not new: preprint 202611.1282 (version 2, Theorem F) treats the average over phases in the same way, with a bound on many tori instead of one box.
 
 ## Appendix. Lemmas 1 to 3 with proofs
 
