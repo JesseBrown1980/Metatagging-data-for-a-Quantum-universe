@@ -1,0 +1,73 @@
+name: Review 93 (gap for beta up to 59/80; proof candidate; post-exploration replay)
+on:
+  pull_request:
+    paths:
+      - review82/*.py
+      - review85/*.py
+      - review88/*.py
+      - review90/*.py
+      - review91/*.py
+      - review93/**
+      - tests/test_review93.py
+      - docs/REVIEW93.md
+      - docs/REVIEW93-REPLAY-TARGETS.md
+      - .github/workflows/review93.yml
+  push:
+    paths:
+      - review82/*.py
+      - review85/*.py
+      - review88/*.py
+      - review90/*.py
+      - review91/*.py
+      - review93/**
+      - tests/test_review93.py
+      - docs/REVIEW93.md
+      - docs/REVIEW93-REPLAY-TARGETS.md
+      - .github/workflows/review93.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review93:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=d963a0715535bebf206e353f34e0ebf140fc01ef
+          T=docs/REVIEW93-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git diff --quiet "$PIN" HEAD -- "$T" review93/reach93.hbp review93/recon93.hbp
+          for f in review93/reach93.py review93/recon93.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/test_review93.py docs/REVIEW93.md; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then exit 1; fi
+          done
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float|import (numpy|scipy|fractions|decimal|math|mpmath)|from (fractions|decimal|math)|[0-9]\.[0-9]|[^/]/[^/]' <(python3 -B - <<'PY'
+          import io, pathlib, tokenize
+          for p in sorted(pathlib.Path('review93').glob('*.py')):
+              for t in tokenize.generate_tokens(io.StringIO(p.read_text()).readline):
+                  if t.type not in (tokenize.COMMENT, tokenize.STRING):
+                      print(t.string, end=' ')
+          PY
+          )
+      - name: Replay, frozen targets, exact model and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review93 -v
