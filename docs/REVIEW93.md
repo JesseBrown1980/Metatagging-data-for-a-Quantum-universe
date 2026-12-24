@@ -120,4 +120,4 @@ Both programs use the same formulas. The programs check the arithmetic. The owne
 
 ## 8. What limits the range now
 
-The box of side 2 ends near β = 0.9 in any case. The continuum at β = 5/2 needs a box of side about 10, and a proof of that kind is out of reach of these estimates. **More work on this number does not bring the continuum closer.** The missing piece is the box inequality at small spacing (hypothesis of Review 89).
+The route used here goes through lattices of side 2 and ends near β = 0.9 even with perfect weights (measured). The box number e(2) itself stays below its threshold up to about β = 1.3 (measured), but this route cannot follow it there. The continuum at β = 5/2 needs a box of side about 10, and a proof of that kind is out of reach of these estimates. *Corrected on 24 December 2026: the first version said that the box of side 2 itself ends near 0.9.* **More work on this number does not bring the continuum closer.** The missing piece is the box inequality at small spacing (hypothesis of Review 89).

@@ -87,7 +87,7 @@ At β = 17/25, R₀ … R₃ are at most 7.4·10⁻⁴, 1.5·10⁻⁴, 4.0·10�
 
 ## 7. What limits the range now
 
-The remainders R_j still make up most of the excess of x, and most of R₀ comes from pairs in which one state has E ≥ 6. Replacing the supremum of |s|² there by its mean with the weight F² should help. So should the same treatment of the weights with one charge. An estimate, not a proof: together they reach about β = 0.70. The box of side 2 ends near 0.9 in any case.
+The remainders R_j still make up most of the excess of x, and most of R₀ comes from pairs in which one state has E ≥ 6. Replacing the supremum of |s|² there by its mean with the weight F² should help. So should the same treatment of the weights with one charge. An estimate, not a proof: together they reach about β = 0.70. The route through lattices of side 2 ends near 0.9 even with perfect weights (measured). *Corrected on 24 December 2026: this sentence used to say that the box of side 2 itself ends there. The box number e(2) stays below its threshold up to about β = 1.3 (measured).*
 
 ## 8. Replay
 
