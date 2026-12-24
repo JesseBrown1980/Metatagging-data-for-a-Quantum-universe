@@ -1,5 +1,13 @@
 # Review 101 — The box-number error of a model, bounded
 
+> **CORRECTED BY [REVIEW 104](REVIEW104.md), 24 December 2026.** Corollary H2 below claims that a bound on
+> the operator norm of `log A − log B` delivers the order of quadratic forms. **That implication is false**:
+> the exponential is not operator monotone. **H2 as stated is withdrawn.** What it delivers, by Weyl's
+> inequality applied to the logarithms, is the two-sided eigenvalue comparison
+> `(1−d)λ_i(B) ≤ λ_i(A) ≤ (1+d)λ_i(B)` — which is the only thing Theorem H, and Theorems J and K of the
+> later notes, ever use. The hypothesis is therefore strictly weaker than stated and every conclusion
+> stands unchanged.
+
 Review 100 ended with one question, sharply posed: **how far can the box number of a fitted local model be
 from the box number of the weight it was fitted to?** Until that is answered no fitted action bounds
 `e(2b)`. This note answers it, in the transfer-matrix language, and the answer carries no factor of the
