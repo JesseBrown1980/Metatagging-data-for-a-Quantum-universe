@@ -146,7 +146,7 @@ The smallest r with G(r) ≥ exp(359/10000) is below 0.018283. The rounds n → 
 
 - **The one-box criterion is not new, in four dimensions either.** It goes back to the Haldane-gap proof attributed to OpenAI. Grover (arXiv 2611.07400, Eq. 14) states a finite test in any number of space dimensions. Sussman–Alpöge and Francescato (repository `su2-3d-gap-area-law`) use it for three-dimensional SU(2), with a split into electric sectors on small tori; that repository also states a four-dimensional doubling lemma. Rémondière's preprint and the preprint 202611.1282 give finite-torus criteria in four dimensions. Lemmas 1 to 3 are our own derivation of a version for this purpose.
 - **Not found elsewhere so far:** bounding the four-dimensional box number from the 2⁴ torus alone, the kernel bound of section 4, and a gap of 0.18 for 0.46 < β ≤ 1/2. "Not found" is weaker than "new": several texts could not be read in full.
-- **Outside claims, not replayed here:** Rajabu, gap above 0.23 for β ≤ 0.46; Kang, gap above 5.27·10⁻⁵ for β ≤ 0.56.
+- **Outside claims, not replayed here:** Rajabu, gap above 0.23 for β ≤ 0.46; Kang, gap above 5.27·10⁻⁵ for β ≤ 0.56. A fuller list is in [Review 90, section 6](REVIEW90.md).
 
 ## 10. Replay
 
