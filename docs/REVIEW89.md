@@ -13,6 +13,8 @@ Date: 2026-12-23. Program in [`review89/`](../review89/). Expected outputs were 
 | Theorems A and B, Lemmas 1 to 4 | written proof below | WRITTEN PROOF by one AI, checked by the same AI; no second reviewer |
 | Hypothesis H(ℓ) at small spacing | none | OPEN |
 
+**Reading reported by the owner (23 December 2026):** a friend, whom the owner describes as an expert, read Reviews 88, 89 and 90 and found them in order. No name, no field and no written comments were given, so this is recorded as reported and not as an external review.
+
 **The idea is not new.** Several texts of November and December 2026 state reductions of this kind (section 6). Ours follows from Lemmas 1 to 3 of [Review 82](REVIEW82.md) and has explicit constants.
 
 ## 1. Setting

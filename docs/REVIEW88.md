@@ -160,6 +160,7 @@ The test takes about three minutes: normal and `-O` outputs, the frozen values, 
 ## 9. Review status
 
 - Written by an AI (Claude). At the owner's request the same AI re-derived every step, wrote `recon88.py`, and tested both lemmas in the exact model. It found no error in the result. **This is a self-check, not an independent review.**
-- **No second reviewer, no owner read and no external review of Review 88 are recorded.** Reviews 82 and 85, on which it builds, were re-derived by a second AI reviewer, and the owner has read Review 85.
+- **Reading reported by the owner (23 December 2026):** a friend, whom the owner describes as an expert, read Reviews 88, 89 and 90 and found them in order. No name, no field and no written comments were given, so this is recorded as reported and not as an external review.
+- **No second AI reviewer, no owner read and no documented external review of Review 88 are recorded.** Reviews 82 and 85, on which it builds, were re-derived by a second AI reviewer, and the owner has read Review 85.
 - Where a reader should push: the case of Lemma A with a plaquette that contains the time direction; the equal charges of s and t in its sharper form; the step with 4/3 powers in Lemma B.
 - **The continuum mass gap is OPEN, and this result does not bear on it.**
