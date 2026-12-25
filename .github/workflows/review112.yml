@@ -34,7 +34,7 @@ jobs:
           PIN=0856921c8562ef23022ef681d07effb99dec85fe
           T=docs/REVIEW112-REPLAY-TARGETS.md
           git merge-base --is-ancestor "$PIN" HEAD
-          git show "$PIN:$T" | grep -Fq 'Post-exploration replication, not a prospective prediction'
+          git show "$PIN:$T" | grep -Fq 'Classification, fixed before import'
           git diff --quiet "$PIN" HEAD -- "$T" review112/correct112.hbp
           for f in review112/correct112.py; do
             if git cat-file -e "$PIN:$f" 2>/dev/null; then
