@@ -40,8 +40,10 @@ reach — it says one route cannot be used to extend the other.
 
 ## Atlas
 
-Node `YM4-WINDOW-R124`, status DRAFT_CHECKED, depends on YM4-ROUTES-R123, YM4-CLUSTER-R105,
-YM4-CHARS-R107 and YM4-BOX-R85. No status promotion; `YM4-LANDING-R94` and `YM4-BRIDGE-R89` stay
+Node `YM4-WINDOW-R124`, status DRAFT_CHECKED, depends on YM4-ROUTES-R123, YM4-CLUSTER-R105 and
+YM4-CHARS-R107. (`YM4-BOX-R85` was listed here when this note was first merged; the 4D atlas forbids a
+node outside the proof-candidate chain from depending on a member of it, so the dependency was dropped
+before the node was registered. No claim of this review relied on it.) No status promotion; `YM4-LANDING-R94` and `YM4-BRIDGE-R89` stay
 CONDITIONAL and the checked homogeneous endpoint stays at beta <= 17/50. The continuum mass gap stays
 OPEN.
 
