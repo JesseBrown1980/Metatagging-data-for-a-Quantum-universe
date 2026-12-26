@@ -1,0 +1,31 @@
+REVIEW121|seed=20261230|ledger_items=7|closing_reviews=117,118,119,120
+E1|closed_by=REVIEW_117|items=1|findings_lines=111
+E1|closed_by=REVIEW_118|items=2|findings_lines=443,501
+E1|closed_by=REVIEW_119|items=3|findings_lines=280,305,338
+E1|closed_by=REVIEW_120|items=1|findings_lines=78
+E1|serious_items_in_the_findings_on_105_106_107=7|closed_by_review_117=1|remained_after_review_117=6|closed_by_reviews_118_119_120=6
+E2|review_118_B5_published=6,1,5|corrected=7,1,6|short_by=1
+E2|atlas_line_closed_here=5_WITHDRAWN|corrected_to=6
+E2|review_117_closing_claim_stays_WITHDRAWN=YES|the_withdrawal_is_if_anything_stronger=YES
+E2|theorems_moved=NONE|measurements_moved=NONE|controls_moved=NONE|other_receipt_figures_moved=NONE|frozen_receipts_rewritten=NONE
+E3|findings_line=78|concerns=REVIEW_105|closed_by=REVIEW_120|under=D1_D2_D3_D4|heading=the requirement no longer carries N at all is false
+E3|findings_line=111|concerns=REVIEW_105|closed_by=REVIEW_117|under=J2|heading=the level sum is truncated and the tail is never bounded
+E3|findings_line=280|concerns=REVIEW_106|closed_by=REVIEW_119|under=C1_C2|heading=V0 applied twice: the second hypothesis is assumed, not established
+E3|findings_line=305|concerns=REVIEW_106|closed_by=REVIEW_119|under=C3|heading=the O(eps^2) term is asymptotic and not load-bearing in the program
+E3|findings_line=338|concerns=REVIEW_106|closed_by=REVIEW_119|under=C4|heading=the receipt asserts a step the program never performs
+E3|findings_line=443|concerns=REVIEW_107|closed_by=REVIEW_118|under=B4|heading=W2's premise contradicts W1
+E3|findings_line=501|concerns=REVIEW_107|closed_by=REVIEW_118|under=B1_B2_B3|heading=(B1) is checked at level 1 and nowhere else
+E3|findings_file_is_outside_both_repositories=YES|line_numbers_are_a_STATED_POINTER_AND_NOT_CERTIFIED_HERE=YES|what_is_certified_here_is_the_ARITHMETIC_AND_THE_PARTITION=YES
+E3|open_serious_items_remaining_in_that_findings_file=0|this_is_a_statement_about_that_file_only=YES|reviews_105_to_107_declared_correct=NO|open_question_moved=NO
+CONTROL|PUBLISHED_COUNT_WAS_RIGHT|REJECTED
+CONTROL|AN_ITEM_COUNTED_TWICE|REJECTED
+CONTROL|REVIEW_117_CLOSED_MORE_THAN_ONE|REJECTED
+CONTROL|AN_ITEM_WITHOUT_A_CLOSER|REJECTED
+CONTROL|COUNTS_DO_NOT_ADD_UP|REJECTED
+CONTROL|LEDGER_OUT_OF_FILE_ORDER|REJECTED
+CONTROL|A_REVIEW_OUTSIDE_THE_CHAIN_CLOSES_AN_ITEM|REJECTED
+CONTROL|THE_WITHDRAWAL_ITSELF_IS_WITHDRAWN|REJECTED
+CONTROL|A_CLOSER_TAKES_AN_EXTRA_ITEM|REJECTED
+CONTROL|AN_ITEM_MOVED_TO_ANOTHER_SOURCE_REVIEW|REJECTED
+REVIEW121|controls=10|all_rejected=YES
+REVIEW121|serious_items=7|closed_by_117=1|closed_by_118_119_120=6|review_118_B5_count=WITHDRAWN|theorems_moved=NONE
