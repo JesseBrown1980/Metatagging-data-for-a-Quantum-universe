@@ -1,0 +1,67 @@
+name: Review 127 (the whole blocked weight at strong coupling, and errata for Review 126)
+on:
+  pull_request:
+    paths:
+      - review127/**
+      - tests/test_review127.py
+      - docs/REVIEW127.md
+      - docs/REVIEW127-REPLAY-TARGETS.md
+      - .github/workflows/review127.yml
+  push:
+    paths:
+      - review127/**
+      - tests/test_review127.py
+      - docs/REVIEW127.md
+      - docs/REVIEW127-REPLAY-TARGETS.md
+      - .github/workflows/review127.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review127:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=d8fedaebf298ef7b9e24f4bf5bbd8a9e254f3dda
+          T=docs/REVIEW127-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Classification, fixed before import'
+          git diff --quiet "$PIN" HEAD -- "$T" review127/enum127.hbp review127/whole127.hbp review127/sharp111d.hbp
+          for f in review127/enum127.py review127/whole127.py review127/sharp111d.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/test_review127.py docs/REVIEW127.md; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then exit 1; fi
+          done
+      - name: The programs and receipts of the reviews corrected here are not rewritten
+        run: |
+          set -euo pipefail
+          git diff --quiet "d8fedaebf298ef7b9e24f4bf5bbd8a9e254f3dda" HEAD -- review109/ review110/ review111/ review112/ review117/ review126/
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float|import (numpy|scipy|fractions|decimal|math|mpmath)|from (fractions|decimal|math)|[0-9]\.[0-9]|[^/]/[^/]' <(python3 -B - <<'PY'
+          import io, pathlib, tokenize
+          for p in sorted(pathlib.Path('review127').glob('*.py')):
+              for t in tokenize.generate_tokens(io.StringIO(p.read_text()).readline):
+                  if t.type not in (tokenize.COMMENT, tokenize.STRING):
+                      print(t.string, end=' ')
+          PY
+          )
+      - name: Replay, frozen targets, exact model and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review127 -v

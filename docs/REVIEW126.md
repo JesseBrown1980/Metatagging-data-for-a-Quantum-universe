@@ -5,6 +5,12 @@ repository at `7c0a8ce3`, carried out on the operator's instruction. Verified he
 by Schur orthogonality and union-find loop counting, touching none of that review's machinery — before
 any of it was accepted. [Replay targets](REVIEW126-REPLAY-TARGETS.md), frozen before the programs.
 
+> **Corrected by Review 127, 27 December 2026.** The proof and every number here stand. Four statements
+> were wrong and are corrected in place below: why the error survived, whether Review 117's smallest
+> headroom moves, what was changed in the shipped programs, and which headroom columns matched. Also, the
+> receipt of `sharp111c.py` still prints the superseded formula; `sharp111d.py` replaces it. See
+> [Review 127, section 8](REVIEW127.md).
+
 ## 1. The error
 
 Reviews 109, 110 and 111 compute the leading blocked coefficient of a flat minimal surface as
@@ -23,9 +29,9 @@ The exponent is wrong. The correct one is the number of **gluings**, which is **
 At `d = 2` the 2 × 2 factor moves from `1/16` to `1/8`, and the 3 × 3 factor from `1/4096` to `1/256`.
 
 **Why it survived.** `E − (A−1)` is exactly the interior vertex count `(W−1)(H−1)`, which is **zero on
-a strip**. Review 109's own geometry control, Review 108's one-dimensional decimation, and every strip
-check in all three programs therefore agree with the wrong formula. Only a patch with an interior
-vertex separates them, and until now no test used one.
+a strip**, so the comparison with Review 108's one-dimensional decimation could not show it. The programs'
+own self-tests did use the 2 × 2 and 3 × 3 patches, but they pinned the values the wrong formula gives. The
+formula was never compared with an independent integral on a patch with an interior vertex.
 
 ## 2. The proof
 
@@ -62,7 +68,8 @@ The first is **unreachable, not merely tight**: with the corrected factor the le
 No tightening elsewhere can recover it.
 
 **What survives is the shape of Z1, not its constants.** The region `rho ≤ 1/55` is still absorbing,
-each step still strictly decreases the suppression, and the same certificate proves it.
+each step still strictly decreases the suppression, by the same certificate. All of Z1, constants
+included, still rests on the relative remainder that Review 112 records as open.
 
 ## 4. What does not change
 
@@ -76,8 +83,8 @@ The headroom falls by the expected factor and nothing fails:
 | 111 (B3, at 1/60) | `2790101122247180467453350272181903456096/10⁶⁰` | `44641617955954887704888156025310212372983/10⁶⁰` | ÷16 | YES at every probe |
 
 Review 117's J1 — that every published Review 108 and 109 departure clears the corrected requirement —
-**still holds**; its five stored Review 109 constants and its smallest-headroom figure move with the
-correction.
+**still holds**. Its five stored Review 109 constants move with the correction. Its smallest headroom, 22,
+does not: it comes from Review 108.
 
 **The checked endpoint `β ≤ 17/50` is untouched.** It comes from Review 72 and the character series;
 nothing in `blocked()` enters it.
@@ -98,7 +105,8 @@ does not advance it.
 The frozen receipts of Reviews 109, 110 and 111 record what those reviews certified when they were
 published, and the workflows pin them. They are left exactly as they are. The **corrected programs are
 shipped here instead** — `four109c.py`, `close110c.py`, `sharp111c.py`, each the original with the
-single-line fix and nothing else changed — and their new receipts stand beside the old ones so the
+exponent fixed, the self-test that pinned the wrong values updated, a note added to its header and, in
+`close110c.py`, the two decades weakened — and their new receipts stand beside the old ones so the
 difference is on the record rather than buried in a rewrite.
 
 Three of the nine negative controls restore the superseded exponent in each corrected program; each is
@@ -109,5 +117,6 @@ rejected by that program's own frozen self-test. The correction is load-bearing.
 The error was found by an adversarial agent review supplied by the operator on 27 December 2026, which
 also supplied a replay script. **That script was not run as evidence and is not imported.** The claim
 was re-derived here from scratch by a different method, and the recomputed departure values were then
-compared against the ones that review reported: they agree digit for digit, headroom columns included.
+compared against the ones that review reported: the departures agree digit for digit. The headroom columns
+agree for Reviews 110 and 111. Review 109's differ, because that review measured against the later cap.
 That agreement is a check on both, not a dependency of this one.

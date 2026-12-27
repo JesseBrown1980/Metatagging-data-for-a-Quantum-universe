@@ -1,5 +1,10 @@
 # Review 112 — the coupling convention of Corollary B4, and Lemma B1 repaired
 
+> **Corrected by [Review 126](REVIEW126.md), 27 December 2026.** Section 5 says the leading `ρ⁹/(n+1)¹²` of Review 111 stands. It does not: the exponent
+> is 8. The open remainder recorded here is partly answered by [Review 127](REVIEW127.md): bounded for the whole
+> weight at `β ≤ 1/15`, impossible as one relative error for every representation, and undecided for the 16 in
+> use.
+
 **Class: correction.** It takes nothing back from Lemma B2 or Theorem B3 of Review 111, from Review 110
 or from anything earlier, and it closes nothing. **The error corrected here was found by an adversarial
 agent review, not by the author of Review 111.**
