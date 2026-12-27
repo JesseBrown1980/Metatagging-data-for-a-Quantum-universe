@@ -1,0 +1,6 @@
+R127_G1 box=B2_T2|evidence=ENUMERATED_COMPLETELY|roots=96|symmetry_used=NONE|limit=9|most_through_one_face=size4:1,size6:4,size8:20,size9:24|sets_per_cell=size4:6,size6:64,size8:96,size9:96|other_sizes=NONE|json=0
+R127_G1 box=B2_T4|evidence=ENUMERATED_COMPLETELY|roots=96|symmetry_used=NONE|limit=9|most_through_one_face=size4:1,size6:4,size8:20,size9:24|sets_per_cell=size4:6,size6:64,size8:96,size9:96|other_sizes=NONE|json=0
+R127_G1 box=B3_T2|evidence=ENUMERATED_COMPLETELY|roots=486|symmetry_used=NONE|limit=9|most_through_one_face=size6:4,size9:1|sets_per_cell=size6:324,size9:6|other_sizes=NONE|json=0
+R127_G1 box=B3_T4|evidence=ENUMERATED_COMPLETELY|roots=486|symmetry_used=NONE|limit=9|most_through_one_face=size6:4,size9:1|sets_per_cell=size6:324,size9:6|other_sizes=NONE|json=0
+R127_G2 statement=EVERY_CLOSED_SET_OF_AREA_B_SQUARED_IS_THE_FLAT_DISK|evidence=ENUMERATED_COMPLETELY|boxes=4|smallest_other_closed_set=6_FACES|same_at_T2_and_T4=YES|json=0
+R127_G_CONTROLS rejected=3/3|names=NO_CLOSED_SET_AT_A_DISK_FACE,THE_DISK_IS_THE_ONLY_CLOSED_SET,SIX_FACES_FORM_A_DISK|json=0
