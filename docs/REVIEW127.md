@@ -2,8 +2,9 @@
 
 **Class: written proof with certified arithmetic, one obstruction, and errata.** The mathematics of
 sections 1 to 6 was supplied by the operator on 27 December 2026 as a research note written by an AI. It
-was read here line by line by a second AI, which found no error, and is written out again below. **No
-human has reviewed it.** [Replay targets](REVIEW127-REPLAY-TARGETS.md), frozen before the programs.
+was read here line by line by a second AI, which found no error, and is written out again below. **The
+repository owner reports that he reviewed it himself, 27 December 2026.** No external review is recorded. The
+frozen receipts say `human_review=NONE`, which was true when they were fixed. [Replay targets](REVIEW127-REPLAY-TARGETS.md), frozen before the programs.
 
 **What it does not do.** It moves no endpoint: `β ≤ 1/15` lies inside the checked range `β ≤ 17/50`. It
 does not prove the two decade constants of Review 110. The continuum mass gap remains OPEN.

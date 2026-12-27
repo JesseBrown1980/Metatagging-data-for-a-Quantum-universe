@@ -2,7 +2,7 @@
 
 The replay checks bytes, both Python modes, the values in the receipts, twelve source mutations and one tamper,
 and that each erratum is about something the frozen receipts and programs of Reviews 109 to 126 really contain.
-It certifies the arithmetic and the enumeration.  The proof is in docs/REVIEW127.md and no human has reviewed it.
+It certifies the arithmetic and the enumeration.  The proof and its review status are in docs/REVIEW127.md.
 """
 import hashlib
 import pathlib
