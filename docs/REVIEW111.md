@@ -1,5 +1,9 @@
 # Review 111 — The blocking at b = 3, and two routes to a wider radius closed off
 
+> **Corrected by [Review 126](REVIEW126.md), 27 December 2026.** The leading coefficients of Theorem B3 are `ρ_n⁹/(n+1)⁸` and, at side two,
+> `ρ_n⁴/(n+1)³`. The departures rise about sixteenfold and all still meet the requirement. The text below is as
+> first published.
+
 **Date.** 25 December 2026. **Class.** Convention repair and two negative results. **Status.** DRAFT_CHECKED.
 **Review level.** Written by an AI and checked by the same AI. No second reviewer, no human review and no
 external review are recorded.

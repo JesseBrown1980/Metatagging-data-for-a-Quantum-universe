@@ -1,5 +1,9 @@
 # Review 110 — The chain assembled, the budget corrected, and the one hypothesis named
 
+> **Corrected by [Review 126](REVIEW126.md), 27 December 2026.** The step divides by 8, not 16, and the two decades of Theorem Z1 are withdrawn: one
+> step reaches `10⁻⁷`, two steps `10⁻³²`. Both rest on the remainder Review 112 records as open. The departures
+> about double and all still meet the requirement. The text below is as first published.
+
 **Date.** 24 December 2026. **Class.** Correction and composition. **Status.** DRAFT_CHECKED.
 **Review level.** Written by an AI and checked by the same AI. No second reviewer, no human review and no
 external review are recorded.

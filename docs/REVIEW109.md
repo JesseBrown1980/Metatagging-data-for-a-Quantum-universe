@@ -1,5 +1,8 @@
 # Review 109 — The computation carried to the four-dimensional blocking
 
+> **Corrected by [Review 126](REVIEW126.md), 27 December 2026.** The leading coefficient of Theorem Y4 is `ρ_n⁴/(n+1)³`, not `ρ_n⁴/(n+1)⁴`. The
+> departures about double and all still meet the requirement. The text below is as first published.
+
 **Date.** 24 December 2026. **Class.** The four-dimensional computation. **Status.** DRAFT_CHECKED.
 **Review level.** Written by an AI and checked by the same AI. No second reviewer, no human review and no
 external review are recorded.
