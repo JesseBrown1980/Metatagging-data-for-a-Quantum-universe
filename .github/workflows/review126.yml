@@ -1,0 +1,67 @@
+name: Review 126 (the disk factor is 1/d^(A-1), two thresholds withdrawn)
+on:
+  pull_request:
+    paths:
+      - review126/**
+      - tests/test_review126.py
+      - docs/REVIEW126.md
+      - docs/REVIEW126-REPLAY-TARGETS.md
+      - .github/workflows/review126.yml
+  push:
+    paths:
+      - review126/**
+      - tests/test_review126.py
+      - docs/REVIEW126.md
+      - docs/REVIEW126-REPLAY-TARGETS.md
+      - .github/workflows/review126.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  exact-review126:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Expected outputs committed before the import
+        run: |
+          set -euo pipefail
+          PIN=43b92f41874c029d159d7a616c13f34c270c4aed
+          T=docs/REVIEW126-REPLAY-TARGETS.md
+          git merge-base --is-ancestor "$PIN" HEAD
+          git show "$PIN:$T" | grep -Fq 'Classification, fixed before import'
+          git diff --quiet "$PIN" HEAD -- "$T" review126/disk126.hbp review126/four109c.hbp review126/close110c.hbp review126/sharp111c.hbp
+          for f in review126/disk126.py review126/four109c.py review126/close110c.py review126/sharp111c.py; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then
+              echo "$f already present at the freeze" >&2
+              exit 1
+            fi
+            git show "$PIN:$T" | grep -Fq "$(sha256sum "$f" | cut -d' ' -f1)"
+          done
+          for f in tests/test_review126.py docs/REVIEW126.md; do
+            if git cat-file -e "$PIN:$f" 2>/dev/null; then exit 1; fi
+          done
+      - name: The frozen receipts of Reviews 109, 110 and 111 are not rewritten
+        run: |
+          set -euo pipefail
+          git diff --quiet "43b92f41874c029d159d7a616c13f34c270c4aed" HEAD -- review109/ review110/ review111/ review117/
+      - name: Integer-only source
+        run: |
+          set -euo pipefail
+          ! grep -nE 'float|import (numpy|scipy|fractions|decimal|math|mpmath)|from (fractions|decimal|math)|[0-9]\.[0-9]|[^/]/[^/]' <(python3 -B - <<'PY'
+          import io, pathlib, tokenize
+          for p in sorted(pathlib.Path('review126').glob('*.py')):
+              for t in tokenize.generate_tokens(io.StringIO(p.read_text()).readline):
+                  if t.type not in (tokenize.COMMENT, tokenize.STRING):
+                      print(t.string, end=' ')
+          PY
+          )
+      - name: Replay, frozen targets, exact model and controls
+        run: |
+          set -euo pipefail
+          python3 -B -m unittest tests.test_review126 -v
