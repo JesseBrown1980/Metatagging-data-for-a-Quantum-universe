@@ -6,7 +6,7 @@ This repository explores metadata-driven frameworks for conceptualizing and inte
 
 ## Current status (29 December 2026)
 
-**The checked homogeneous SU(2) result remains β ≤ 17/50 (0.34) at fixed lattice spacing** ([Review 72](docs/STRONG-END-REVIEW72.md)). The larger ranges below are proof candidates. The continuum mass gap remains **OPEN**.
+**The checked homogeneous SU(2) result remains β ≤ 17/50 (0.34) at fixed lattice spacing** ([Review 72](docs/STRONG-END-REVIEW72.md)). The larger ranges below, up to β ≤ 0.93 in the 4D repository, are proof candidates. The continuum mass gap remains **OPEN**.
 
 [Review 126](docs/REVIEW126.md) withdraws two thresholds from Review 110. [Review 127](docs/REVIEW127.md) bounds the error in the entire weight after one blocking step. A relative error bound for the 16 representations used in the earlier calculation remains open.
 
@@ -53,7 +53,7 @@ Labels follow [AGENT-DISCIPLINE.md](AGENT-DISCIPLINE.md): **MEASURED** means che
 |---|---|
 | [Review 128](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/NOTE-YM4-COULOMB-LOCALITY-20261227.md), [129](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/NOTE-YM4-UNIFORM-FLOOR-R129-20261227.md) and [130](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/NOTE-YM4-ANGLE-ONE-NINETIETH-R130-20261228.md) | Merged. For constrained stationary backgrounds on the block-local Coulomb slice, `H_aug ⪰ (2/5) H_ref` through fine plaquette angle 1/90. These are angle restrictions, distinct from the Wilson coupling β. |
 | [Review 131 · PR #350](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/350) | Draft. Proposes `H_aug ⪰ (1/10) H_ref` through angle 1/40 under the same conditions. The 1/30 target remains open. |
-| [Review 132 · PR #351](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/351) | Draft proof candidate for homogeneous Wilson theory on periodic cubic slices of even side ≥ 4. The proposed bounds on `λ₁/λ₀` are 0.835 for 0 < β ≤ 0.92 and 0.95 for 0.92 ≤ β ≤ 0.93 at fixed spacing. |
+| [**Review 132**](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/certificate-atlas/NOTE-YM4-BOX-R132-20261228.md) · [PR #353](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/pull/353) | **Proof candidate for 0 < β ≤ 93/100**, homogeneous Wilson action, every periodic cubic slice of even side ≥ 4, fixed spacing, integers only: `λ₁/λ₀ ≤ 0.835` for β ≤ 0.92 and `≤ 0.95` for 0.92 ≤ β ≤ 0.93. Atlas node YM4-BOX-R132. Written and checked by one AI; no second reader and no external review. The checked range stays β ≤ 17/50. |
 
 ### Run the local checks
 
@@ -96,7 +96,7 @@ The [4D atlas](https://github.com/JesseBrown1980/yang-mills-4-dimensional-contin
 
 ### How to compare the ranges
 
-The [4D comparison note](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md) lists other fixed-spacing claims. Boundary conditions and allowed volumes matter. H. T. Rajabu’s [periodic result](https://zenodo.org/records/25503120) claims β ≤ 0.8123 for untwisted tori with all four periods even and at least 1012. His [free-state supplement](https://zenodo.org/records/25434121) claims 0 < β ≤ 0.81379 for an infinite-volume state constructed with free boundaries. These are the author’s claims. This repository makes no priority claim.
+The [4D comparison note](https://github.com/JesseBrown1980/yang-mills-4-dimensional-continum-proof/blob/main/docs/NOTE-OUTSIDE-RESULTS-AND-MEASUREMENTS-20261223.md) lists other fixed-spacing claims. Boundary conditions and allowed volumes matter. H. T. Rajabu’s [periodic result](https://zenodo.org/records/25503120) claims β ≤ 0.8123 for untwisted tori with all four periods even and at least 1012. His [free-state supplement](https://zenodo.org/records/25434121) claims 0 < β ≤ 0.81379 for an infinite-volume state constructed with free boundaries. These are the author’s claims. The repository [arhancanli/yang-mills-mass-gap](https://github.com/arhancanli/yang-mills-mass-gap) claims 0 < β ≤ 0.91 on periodic slices with all sides at least 4. On 29 December 2026 the 0.93 of Review 132 is the largest explicit range we know of; texts that claim every coupling at once are not counted. None of these results has been refereed, so this repository claims neither priority nor a record.
 
 ### Special periodic models (a separate line, not homogeneous Yang-Mills)
 
