@@ -1,0 +1,40 @@
+name: Metatag v3 (lives of particles on an exact quantum engine)
+on:
+  pull_request:
+    paths: [metatag_v3/**, tests/test_metatag_v3.py, .github/workflows/metatag-v3.yml]
+  push:
+    paths: [metatag_v3/**, tests/test_metatag_v3.py, .github/workflows/metatag-v3.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lives:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, python: '3.10'}
+          - {os: ubuntu-24.04, python: '3.13'}
+          - {os: windows-2025, python: '3.12'}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: The predictions were committed before the programs and did not change
+        shell: bash
+        run: |
+          set -euo pipefail
+          PIN=a535404e7f6a0906bd4642821220a32405ff634a
+          git merge-base --is-ancestor "$PIN" HEAD
+          git diff --quiet "$PIN" HEAD -- metatag_v3/PREDICTIONS.md
+          test "$(git ls-tree -r --name-only "$PIN" metatag_v3)" = metatag_v3/PREDICTIONS.md
+      - name: Experiments, outside reader, forgeries, damaged engines
+        run: python -B metatag_v3/test_v3.py

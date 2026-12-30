@@ -1,0 +1,12 @@
+ 1 OK   strangers (never met, not even through others) are tied by exactly 0     112 pairs of strangers, 9 directions each, all 0; of 235 pairs that met, 36 are tied
+ 2 OK   Bell test, tags fixed at birth: all 16 ways to fix them                  best score 2 (mixing them cannot beat the best)
+ 3 OK   Bell test, exact engine                                                  S = 2r2, S^2 = 8
+ 4 OK   one side cannot see what the other side chose                            its own chances are 1/2 in all four cases
+ 5 OK   two ways, no memory: chance at the dark place                            0
+ 6 OK   all lives written down outside the world                                 still 0; 2 lives reach the dark place with arrows 0 and 4 eighths: they cancel
+ 7 OK   one note about the way written inside the world                          1/2
+ 8 OK   the note inside is erased before the ways meet                           0
+ 9 OK   n faint notes inside: squared visibility                                 1, 1/2, 1/4, 1/8, 1/16, 1/32, 1/64
+10 OK   two identical particles at a half mirror, chance of different sides      boson 0, fermion 1; with names inside the world 1/2 and 1/2
+11 OK   40 frames forward, 40 frames back                                        the birth state again, exactly; the chain has 80 frames and is not undone
+RESULT|predictions=11|held=11|numbers=whole|json=0

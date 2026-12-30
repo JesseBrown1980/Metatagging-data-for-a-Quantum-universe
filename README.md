@@ -108,6 +108,17 @@ These models put a large coupling on some plaquettes and a tiny one on the rest.
 | [Review 76](docs/REVIEW76.md) model A, period 6 | 5/2 on 4,096 of 7,776 plaquettes per 6^4 period | 1/1600 | m >= log(3/2)/3 > 2/15 | same |
 | [Review 76](docs/REVIEW76.md) model B, period 6 | 5/2 on 4,256 of 7,776 plaquettes per 6^4 period | 1/3500 | m >= log(3/2)/3 > 2/15 | same |
 
+## Metatag v3: a particle that keeps its life (29 December 2026)
+
+[Metatag v3](metatag_v3/README.md) joins the tags to an exact quantum engine. Every particle has a birth name that never changes and a chain of PIDs, one per frame,
+each pointing to the one before. The engine carries the state of the whole world in whole numbers. The world can be rebuilt from the tags alone.
+
+- Eleven predictions were [committed before the programs](metatag_v3/PREDICTIONS.md); all eleven held. Three different methods agree on every value.
+- A full memory kept **outside** the world changes nothing. One note about the way kept **inside** the world changes the result from 0 to 1/2.
+- Tags fixed at birth reach at most 2 in the Bell test. The engine reaches 2√2, as quantum mechanics says.
+
+This is textbook quantum mechanics on small worlds (2 to 7 particles). It is not a gauge theory and says nothing about the mass gap. One AI author, no second reader yet.
+
 ## Exact finite frame and gauge reference (21 November 2026)
 
 The [Frame Matrix V1](frame_matrix_exact.py) engine assigns stable particle IDs, canonical pixel records and SHA-256 frame commitments. Its [specification](docs/FRAME-MATRIX-EXACT-V1.md) and tests verify deterministic finite transitions and their exact inverse.
