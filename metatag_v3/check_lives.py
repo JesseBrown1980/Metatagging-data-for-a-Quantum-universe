@@ -4,8 +4,23 @@ meeting tell the same story, and then plays the whole world again **from the tag
 every OWN / SHARED.  usage: check_lives.py LIVES.hbp [last hash, kept somewhere else]"""
 import hashlib
 import sys
+from pathlib import Path
 
 PHASE = {'T': 1, 'S': 2, 'Z': 4, 'Sd': 6, 'Td': 7}
+FIELDS = {
+    'FRAME': {'D20', 'D2', 'state', 'prev', 'D29', 'json'},
+    'BIRTH': {'D1', 'kind', 'place', 'D16', 'D20', 'D28', 'json'},
+    'LIFE': {'D1', 'D2', 'side', 'D3', 'D7', 'D16', 'D20', 'D28', 'json'},
+    'SEAL': {'D20', 'hash', 'json'},
+}
+
+
+def parse(line):
+    kind, *fields = line.split('|')
+    data = dict(field.split('=', 1) for field in fields)
+    if len(data) != len(fields) or data.keys() != FIELDS.get(kind) or data['json'] != '0':
+        raise ValueError('invalid or duplicate fields in ' + kind)
+    return kind, data
 
 
 def h(x):
@@ -62,8 +77,11 @@ def alone(world, i, forks):
 
 
 def main(path, last=None):
-    lines = open(path, encoding='utf-8').read().split('\n')[:-1]
-    rows = [(x.split('|')[0], dict(p.split('=', 1) for p in x.split('|')[1:])) for x in lines]
+    text = Path(path).read_text(encoding='utf-8')
+    if not text:
+        raise ValueError('empty history')
+    lines = text.removesuffix('\n').split('\n')
+    rows = [parse(line) for line in lines]
     prev, frame, name, pid, world, forks, start = '0'*16, 0, [], {}, None, 0, 0
 
     def need(ok, what):
@@ -74,17 +92,24 @@ def main(path, last=None):
         end = next((i for i in range(start, len(rows)) if rows[i][0] == 'SEAL'), None)
         need(end is not None, 'no seal')
         head, body = rows[start][1], rows[start+1:end]
-        need(rows[start][0] == 'FRAME' and head['prev'] == prev and int(head['D20']) == frame, 'chain of the frames')
+        need(rows[start][0] == 'FRAME' and head['prev'] == prev and head['D20'] == '%03d' % frame, 'chain of the frames')
+        version = head['D29']
+        need(len(version) == 16 and all(c in '0123456789abcdef' for c in version)
+             and version == rows[0][1]['D29'], 'inconsistent engine version')
         prev = h('\n'.join(lines[start:end]))
         need(lines[end] == 'SEAL|D20=%03d|hash=%s|json=0' % (frame, prev), 'seal')
         if frame == 0:
+            need(head['D2'] == 'BORN' and body, 'missing birth records')
             for i, (kind, t) in enumerate(body):
+                need(t['D20'] == '0', 'birth frame')
                 need(kind == 'BIRTH' and t['D1'] == h('BIRTH|%s|%s|%d' % (t['kind'], t['place'], i)) and t['D28'] == 'NONE' and t['D16'] == h('PID|%s|0|BORN|0|NONE|NONE' % t['D1']), 'birth')
                 name.append(t['D1'])
                 pid[t['D1']] = t['D16']
             need(len(set(name)) == len(name), 'two particles with one name')
             world = {(0,)*len(name): (1, 0, 0, 0)}
         else:
+            need(all(kind == 'LIFE' and t['D20'] == head['D20'] and t['side'] in ('0', '1', '2')
+                     for kind, t in body), 'life record or frame number')
             need([t['D1'] for _, t in body] == name, 'somebody is missing')
             act = sorted((int(t['side']), i) for i, (_, t) in enumerate(body) if t['side'] != '0')
             need([s for s, _ in act] == list(range(1, 1+(2 if head['D2'][0] == 'C' else 1))), 'who acted')
@@ -97,7 +122,8 @@ def main(path, last=None):
             world = step(world, head['D2'], [i for _, i in act])
             forks += head['D2'] == 'H'
             for i, (_, t) in enumerate(body):
-                need((t['D7'] == 'OWN') == alone(world, i, forks), 'own state of '+t['D1'])
+                expected = 'OWN' if alone(world, i, forks) else 'SHARED'
+                need(t['D7'] == expected, 'own state of '+t['D1'])
         full = [world.get(tuple(i >> j & 1 for j in range(len(name))), (0, 0, 0, 0)) for i in range(1 << len(name))]
         need(head['state'] == h('%d|%s' % (forks, full)), 'state')
         start, frame = end+1, frame+1

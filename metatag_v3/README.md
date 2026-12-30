@@ -59,7 +59,7 @@ keeps such a ledger. They show that this ledger is **compatible** with quantum m
 
 ## How it is checked
 
-Every mean value is computed by three methods that share only the arithmetic in [ring.py](ring.py), and all three must agree exactly:
+The three methods share only the arithmetic in [ring.py](ring.py). For a measurement with up to 12 forks, including the measurement rotations, all three must agree exactly. Beyond that limit the frame and backward methods must agree.
 
 | Method | How |
 |---|---|
@@ -73,6 +73,10 @@ from the tags alone**, and compares the state in every frame.
 [`test_v3.py`](test_v3.py) attacks all of it: 45 of 45 changed letters and 45 of 45 missing lines are caught; six forgeries by somebody who makes every seal right again are
 caught, because the replayed world does not fit; six damaged engines are caught because the methods disagree. The first version of the reader missed two changed letters
 (both in the line of the seal itself); that is repaired.
+
+The reader checks record types, frame numbers, exact `OWN` and `SHARED` values, and a consistent engine version. An empty history fails. A final newline is optional.
+The long-circuit test compares the writer and reader after 41 repetitions of H then T on one particle and a further CX with the second particle.
+The version field identifies the frame engine. Its consistency within a history does not establish the origin of the code.
 
 One thing the file alone can **not** show: that its last frames were cut off. For that, the last hash must be kept somewhere else
 (`check_lives.py LIVES.hbp <last hash>`). This is the same finding as in the seat experiments: agreement inside one source does not replace a reference outside.

@@ -65,12 +65,11 @@ class World:
 
     def own(self, i):
         """has the particle a state of its own?  Its arrow (x, y, z) has length 1 exactly if it shares nothing"""
-        a = b = 0
+        remaining = (1, 0, 0)
         for d in 'XYZ':
-            u, v, k = frames.expect(self.n, self.gates+[(g[0], i) for g in TURN[d]], 1 << i)
-            k = 40-2*k
-            a, b = a+(u*u+2*v*v)*(1 << k), b+2*u*v*(1 << k)
-        return 'OWN' if (a, b) == (1 << 40, 0) else 'SHARED'
+            mean = frames.expect(self.n, self.gates+[(g[0], i) for g in TURN[d]], 1 << i)
+            remaining = minus_product(remaining, mean, mean)
+        return 'OWN' if remaining == (0, 0, 0) else 'SHARED'
 
     def write(self, what, rows):
         frame = len(self.gates)

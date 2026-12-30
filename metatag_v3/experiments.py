@@ -130,7 +130,7 @@ def reverse():
         w.do(BACK.get(g, g), *q)
     s, h = frames.play(5, w.gates)
     one = s[0]
-    ok = all(x == (0, 0, 0, 0) for x in s[1:]) and one[1:] == (0, 0, 0) and one[0]**2 == 1 << h
+    ok = all(x == (0, 0, 0, 0) for x in s[1:]) and h % 2 == 0 and one == (1 << (h//2), 0, 0, 0)
     tell(11, '40 frames forward, 40 frames back', ok and middle != birth and w.pid != tags, 'the birth state again, exactly; the chain has %d frames and is not undone' % len(w.gates))
 
 

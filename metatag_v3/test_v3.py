@@ -79,6 +79,40 @@ def main():
     for what, new in forged.items():
         tell('forged with all seals made right again: '+what, caught(new), 'caught')
 
+    # Exercise the data model as well as the reproduced amplitudes.
+    def check_text(data):
+        (box/'case.hbp').write_bytes(data)
+        return run('check_lives.py', box/'case.hbp')
+    for label, data in [('empty input', b''), ('unfinished extra record', text+b'LIFE|D1=')]:
+        status, answer = check_text(data)
+        tell(label+' is refused', status == 1 and 'verdict=FAIL' in answer)
+    status, answer = check_text(text.removesuffix(b'\n'))
+    tell('the last complete line needs no trailing newline', status == 0 and 'verdict=PASS' in answer)
+    cases = (
+        ('wrong life frame', 'D20=001', 'D20=999', 1),
+        ('wrong birth frame', 'D20=0|D28=NONE', 'D20=1|D28=NONE', 0),
+        ('wrong birth operation', 'D2=BORN', 'D2=H', 0),
+        ('invalid shared state label', 'D7=SHARED', 'D7=UNKNOWN', 0),
+        ('duplicate side', 'side=1', 'side=1|side=1', 0),
+        ('invalid life record', 'LIFE|', 'OTHER|', 0),
+        ('engine changes during replay', 'D29='+lines[0].split('D29=')[1][:16], 'D29='+'0'*16, 1),
+    )
+    for label, old, new, index in cases:
+        data = ('\n'.join(forge(old, new, index))+'\n').encode()
+        status, answer = check_text(data)
+        tell(label+' is refused', status == 1 and 'verdict=FAIL' in answer)
+
+    # At gate 82 a mean has denominator 2^21. Squaring it used to require a negative shift.
+    from tags import World
+    pair = World([('particle', 'first'), ('particle', 'second')])
+    for _ in range(41):
+        pair.do('H', 0).do('T', 0)
+    own = pair.own(0) == pair.own(1) == 'OWN'
+    pair.do('CX', 0, 1)
+    status, answer = check_text(pair.text().encode())
+    tell('exact long circuit, before and after coupling', own and pair.own(0) == pair.own(1) == 'SHARED'
+         and status == 0 and 'frames=83|' in answer and 'verdict=PASS' in answer)
+
     short = lines[:max(i for i, x in enumerate(lines) if x.startswith('FRAME'))]
     last = lines[-1].split('hash=')[1][:16]
     tell('the last frame is cut off: the file alone cannot show it', not caught(short), 'accepted, as expected')
